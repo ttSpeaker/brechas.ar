@@ -1,0 +1,91 @@
+src/pages/mcp.ts
+  s_e3b17bd281b16b::t_ea7a6a5a932e8a 11
+public/site.webmanifest
+  s_e3b17bd281b16b::t_d3f448fcd2aa27 3-5
+src/data/guias.ts
+  s_e3b17bd281b16b::t_278f5ecc576f7b 4,6
+src/data/guias-textos.ts
+  s_e3b17bd281b16b::t_3c06d7e16bbe42 21-26,30,32,34-35,39-40,43-44,47-48,51-52,55-56,63-64,67-68,71-72,77-78,81-83,87,89,91-92,96-97,100-101,104-105,108-109,113,116-117,120-121,124-125,130,133-134,140,142-143,147-148,150,152-153,156-157,164-165,168-169,172-173,178,181-182,188,190-191,196,199-200,203-204,208,211-212,215-216,220,223-224,227-228,230,232-233,238,241,247,249,253-254,257-258,261-262,265-266,269-270,274,276,278-279,282-283,288,291,297,299-300,304-305,308-309,312-313,316-317,321,324-325,328-329,334,337-338
+muestra/0058_muestra.sql
+  s_e3b17bd281b16b::t_6d0259a3df74a4 1,11-17,29-36,67-105
+scripts/verificar.mjs
+  s_e3b17bd281b16b::t_5f23e995169a80 79
+src/data/parcial.ts
+  s_e3b17bd281b16b::t_fec0cbaafd0bb4 122
+src/pages/index.astro
+  s_e3b17bd281b16b::t_fae06bfd721879 28-29,38-39
+src/pages/sanciones.astro
+  s_e3b17bd281b16b::t_bd67a1b771fd49 120,122-124
+  s_e3b17bd281b16b::t_c071f7b1e53604 146-148
+  s_e3b17bd281b16b::t_a8cd499c88d0f4 15-17,20
+  s_e3b17bd281b16b::t_aa76402968166c 65,67,74
+src/pages/criterios.astro
+  s_e3b17bd281b16b::t_221b7c4521456a 17-19,22,26-27
+  s_e3b17bd281b16b::t_4c0d96b8411509 217
+public/huella.svg
+  s_e3b17bd281b16b::t_ea33fb55bc84d7 1,6-8
+scripts/datos.mjs
+  s_e3b17bd281b16b::t_a31e831a4f2ffa 18
+cloudflare.config.ts
+  s_e3b17bd281b16b::t_fd6e2b36a7c1a4 6,8
+src/pages/guias/index.astro
+  s_e3b17bd281b16b::t_9d2efac9678098 18,58-64
+src/data/pregunta.ts
+  s_e3b17bd281b16b::t_2d73edf353d136 3-6,13,15,19,24,26-30,32,37,39,41,43
+src/registro-motor.ts
+  s_e3b17bd281b16b::t_4181dffc61a669 31
+  s_e3b17bd281b16b::t_3c9c3e1f258c56 245
+public/icon.svg
+  s_e3b17bd281b16b::t_2110c109709725 1,4
+package.json
+  s_e3b17bd281b16b::t_4b15b446ff5e8d 2
+src/components/Listado.astro
+  s_e3b17bd281b16b::t_6ae09b7aee139c 68
+src/pages/plazos.astro
+  s_e3b17bd281b16b::t_d47fcc972d4404 118-120
+  s_e3b17bd281b16b::t_6da03c2732398c 59
+src/components/Huella.astro
+  s_e3b17bd281b16b::t_475fb872d4e055 22
+src/pages/brecha/[id].astro
+  s_e3b17bd281b16b::t_ca37625b576f05 119-121
+README.md
+  s_e3b17bd281b16b::t_49c92aa4c05442 1,3,5,9-11,15,20,26,33
+src/pages/rss.xml.ts
+  s_e3b17bd281b16b::t_c6a584940ae18f 40,42-43
+src/pages/avisar.astro
+  s_e3b17bd281b16b::t_f654cc23fc1a75 43
+src/data/mcp.ts
+  s_e3b17bd281b16b::t_f560d9d32f6aba 32,41,46
+src/pages/manifiesto.astro
+  s_e3b17bd281b16b::t_0f39828f6b5f1a 54,65
+  s_e3b17bd281b16b::t_abf9112d89d57b 96-99,102-104
+src/data/textos.ts
+  s_e3b17bd281b16b::t_5a01a4a967999a 5
+src/styles/global.css
+  s_e3b17bd281b16b::t_6b53ea93185bc4 320-322,327-328,335
+src/components/Layout.astro
+  s_e3b17bd281b16b::t_4cf801e6298f6e 123
+  s_e3b17bd281b16b::t_08b4e1b6ef5548 281,350,352
+  s_e3b17bd281b16b::t_b82a6cc580c3ba 294,299-300
+  s_e3b17bd281b16b::t_2a2340ac658aec 343
+  s_e3b17bd281b16b::t_e0c1990de47a07 40,47,53,73,75
+  s_e3b17bd281b16b::t_6b7ba389088014 199,226
+astro.config.mjs
+  s_e3b17bd281b16b::t_abd11d1aa0469d 190,198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "22d591fdad08595c4e81342b6d73b2413f941200",
+  "prompts": {},
+  "sessions": {
+    "s_e3b17bd281b16b": {
+      "agent_id": {
+        "tool": "gemini",
+        "id": "f9148f88-b36c-44cb-9110-54d08a38c15f",
+        "model": "gemini-3.8-flash"
+      },
+      "human_author": "Salvador Serruya <juan.serruya@pedidosya.com>"
+    }
+  }
+}
