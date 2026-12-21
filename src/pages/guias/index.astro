@@ -15,7 +15,7 @@ const casos = (dato: (typeof datos)[number]) => brechas.filter((b) => b.expuesto
 
 <Layout
   title="Qué hacer si se han filtrado tus datos"
-  description="Guías cortas según el dato que se ha filtrado: DNI, IBAN, tarjeta, contraseña, teléfono o salud. Qué hacer hoy, qué vigilar y cómo preguntar a la empresa."
+  description="Guías cortas según el dato que se ha filtrado: DNI, CBU o CVU, tarjeta, contraseña, teléfono o salud. Qué hacer hoy, qué vigilar y cómo preguntar a la empresa."
 >
   <article>
     <a class="back" href="/">
@@ -55,9 +55,13 @@ const casos = (dato: (typeof datos)[number]) => brechas.filter((b) => b.expuesto
         después, así que las llamadas y los mensajes falsos pueden llegar más tarde.
       </li>
       <li>
-        <strong>Pide ayuda.</strong> Llama al <a href="tel:017">017</a>, la{' '}
-        <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">
-          línea gratuita de INCIBE
+        <strong>Pide ayuda o denuncia.</strong> Puedes contactar a la{' '}
+        <Externo href="https://www.mpf.gob.ar/ufeci/">
+          UFECI (Unidad Fiscal Especializada en Ciberdelincuencia)
+        </Externo>{' '}
+        o ante la{' '}
+        <Externo href="https://www.argentina.gob.ar/aaip/datospersonales">
+          AAIP
         </Externo>.
       </li>
     </ul>

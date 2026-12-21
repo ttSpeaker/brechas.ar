@@ -119,7 +119,7 @@ export async function renderParcial(vista: Vista, filtros: Filtros, url: URL, si
     (brechas.length === 1 ? ' brecha en ' : ' brechas en ') +
     ids.size +
     (ids.size === 1 ? ' empresa' : ' empresas')
-  const descripcion = `${titulo}: ${total} en España, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
+  const descripcion = `${titulo}: ${total} en Argentina, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
   const noindex = !!filtros.q || !brechas.length
   const path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/'
   const canonical = site.origin + path

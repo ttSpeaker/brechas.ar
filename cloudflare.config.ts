@@ -3,9 +3,9 @@ import { bindings, defineConfig } from 'cf/config'
 export default defineConfig({
   accountId: config.accountId,
   worker: {
-    name: 'brechas-es',
+    name: 'brechas-ar',
     compatibilityDate: '2026-12-10',
-    domains: config.zona ? ['brechas.es'] : [],
+    domains: config.zona ? ['brechas.ar'] : [],
     workersDev: config.workersDevTemporal === true,
     previewUrls: false,
     observability: { enabled: false },

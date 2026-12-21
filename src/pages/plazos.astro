@@ -4,7 +4,6 @@ import Layout from '../components/Layout.astro'
 import '../styles/cifras.css'
 import '../styles/registros.css'
 import Barras from '../components/Barras.astro'
-import Externo from '../components/Externo.astro'
 import Fila from '../components/Fila.astro'
 import Icon from '../components/Icon.astro'
 import { decimal } from '../data/aepd-formato'
@@ -57,7 +56,7 @@ const medianas = [mediana(incidente.map((c) => c.n)), mediana(deteccion.map((c) 
 
 <Layout
   title="Cuánto tardan las empresas en avisar de una brecha"
-  description={`La mitad de las entidades tardó ${decimal(medianas[0])} días o más en avisar desde el incidente. Comparamos las fechas de ${total} brechas documentadas en España.`}
+  description={`La mitad de las entidades tardó ${decimal(medianas[0])} días o más en avisar desde el incidente. Comparamos las fechas de ${total} brechas documentadas en Argentina.`}
 >
   <div class="cifras registros">
     <a class="back" href="/">
@@ -116,12 +115,9 @@ const medianas = [mediana(incidente.map((c) => c.n)), mediana(deteccion.map((c) 
           semanas después o necesitar tiempo para saber a quién afecta.
         </li>
         <li>
-          <strong>Qué dice la ley.</strong> Tiene 72 horas para avisar a la autoridad desde que conoce la
-          brecha. A las personas debe avisarlas «sin dilación indebida», y solo si hay un alto riesgo para
-          ellas. Son los{' '}
-          <Externo href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679">
-            artículos 33 y 34 del RGPD
-          </Externo>.
+          <strong>Qué dice la ley.</strong> En Argentina, las Resoluciones AAIP 47/2018 y 40/2021 recomiendan
+          notificar los incidentes a la autoridad y a los afectados sin dilación indebida, aunque la Ley 25.326
+          vigente carece de un plazo estricto de 72 horas como el estándar internacional.
         </li>
         <li>
           <strong>Qué contamos como aviso.</strong> El día en que la entidad avisó a los afectados o lo

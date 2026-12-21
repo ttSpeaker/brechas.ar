@@ -29,7 +29,7 @@ export const herramienta = {
   name: 'search_breaches',
   title: 'Search public breach notices',
   description:
-    'Search the public brechas.es register of documented data breaches affecting people in Spain. Combine optional filters and get the full notices with their public sources, newest notice first. Notice text and source titles are in their original language. The register covers a selection of publicly documented incidents.',
+    'Search the public brechas.ar register of documented data breaches affecting people in Argentina. Combine optional filters and get the full notices with their public sources, newest notice first. Notice text and source titles are in their original language. The register covers a selection of publicly documented incidents.',
   inputSchema: objeto(
     {
       company: { ...busqueda, description: 'Part of a company or organisation name.' },
@@ -38,12 +38,12 @@ export const herramienta = {
       risk: {
         type: 'string',
         enum: nombres,
-        description: 'Editorial risk level estimated by brechas.es.',
+        description: 'Editorial risk level estimated by brechas.ar.',
       },
       affectedData: {
         ...busqueda,
         description:
-          'Text in the published description of affected data. Use Spanish terms such as DNI, IBAN or historia clínica.',
+          'Text in the published description of affected data. Use Spanish terms such as DNI, CBU or historia clínica.',
       },
       limit: {
         type: 'integer',

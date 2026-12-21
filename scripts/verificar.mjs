@@ -76,7 +76,7 @@ for (const b of brechas) {
   ])
     assert(length <= 2000, `Correo de ${length} caracteres en ${slug(b)}`)
 }
-assert.equal(parecidos('iberdola', empresas)[0].id, 'iberdrola')
+assert.equal(parecidos('telecm', empresas)[0].id, 'telecom')
 assert.deepEqual(parecidos('xyzw', empresas), [])
 
 for (const { id, url } of medios) {

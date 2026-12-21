@@ -6,12 +6,10 @@ import '../styles/etiquetas-iconos.css'
 import Ayuda from '../components/Ayuda.astro'
 import AyudaRiesgo from '../components/AyudaRiesgo.astro'
 import Buscador from '../components/Buscador.astro'
-import Contexto from '../components/Contexto.astro'
 import Filas from '../components/Filas.astro'
 import Graves from '../components/Graves.astro'
 import Icon from '../components/Icon.astro'
 import Huella from '../components/Huella.astro'
-import Medios from '../components/Medios.astro'
 import * as datos from '../data/consultas'
 import { slug } from '../data/registro'
 
@@ -27,8 +25,8 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
 ---
 
 <Layout
-  title="Registro de brechas de seguridad en España"
-  description={`Consulta ${brechas} brechas de seguridad documentadas en ${empresas} empresas en España. Busca por empresa, año o riesgo y revisa los datos afectados y las fuentes.`}
+  title="Registro de brechas de seguridad en Argentina"
+  description={`Consulta ${brechas} brechas de seguridad documentadas en ${empresas} empresas en Argentina. Busca por empresa, año o riesgo y revisa los datos afectados y las fuentes.`}
   items={ultimas.map((b) => '/brecha/' + slug(b) + '/')}
   {revision}
   transiciones
@@ -37,8 +35,8 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
   <section class="intro">
     <Huella id="huella-g" />
     <h1>
-      brechas.es{' '}
-      <span>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</span>
+      brechas.ar{' '}
+      <span>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en Argentina</span>
     </h1>
     <a class="manifest" href="/manifiesto/">
       Leer el manifiesto <Icon name="arrow" size={17} />
@@ -60,7 +58,5 @@ const [{ brechas, empresas, revision }, ultimas, graves, anios, sectores] = awai
     </p>
   </section>
   <Ayuda />
-  <Contexto />
-  <Medios />
   <script src="../buscador-portada.ts"></script>
 </Layout>

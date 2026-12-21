@@ -2,7 +2,7 @@ import { fecha, riesgos, type Brecha, type Resumen } from './registro.ts'
 
 /** Google puede recortar los títulos y las descripciones más largos. */
 export const limites = { titulo: 65, descripcion: 165 }
-const marca = ' · brechas.es'
+const marca = ' · brechas.ar'
 
 /** La primera opción que cabe. Van de la más completa a la más corta. */
 const elegir = (maximo: number, ...opciones: string[]) =>

@@ -187,7 +187,7 @@ function sinModulePreloadPlugin() {
 }
 
 export default defineConfig({
-  site: 'https://brechas.es',
+  site: 'https://brechas.ar',
   // No usamos astro:assets en runtime: evita empaquetar el endpoint /_image y ~43 KB muertos en el Worker.
   adapter: cloudflare({ imageService: 'custom' }),
   image: {
@@ -195,8 +195,7 @@ export default defineConfig({
     endpoint: { entrypoint: './src/data/sin-imagen.ts' },
   },
   session: false,
-  // Fichas unidas a otra del mismo incidente.
-  redirects: { '/brecha/renfe-2026-10-03/': '/brecha/renfe-2026-09-25/' },
+  redirects: {},
   integrations: [
     { name: 'estilos', hooks: { 'astro:build:done': estilos } },
     {

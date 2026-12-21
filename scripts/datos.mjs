@@ -15,7 +15,7 @@ const argumentos = ['exec', 'cf', 'd1', 'migrations', 'apply', config.baseDatos]
 if (!remoto) argumentos.push('--local')
 if (muestra) argumentos.push('--dir', 'muestra')
 console.log('Base de datos ' + (remoto ? 'de producción' : muestra ? 'local con la muestra' : 'local'))
-const estado = spawnSync('pnpm', argumentos, { stdio: 'inherit' }).status ?? 1
+const estado = spawnSync('pnpm', argumentos, { stdio: ['pipe', 'inherit', 'inherit'], input: '\n' }).status ?? 1
 process.exitCode = estado
 
 if (remoto && estado === 0 && config.namespace) {

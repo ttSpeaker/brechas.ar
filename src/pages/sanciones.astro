@@ -12,13 +12,12 @@ import { fecha } from '../data/registro'
 export const prerender = true
 
 const autoridades: Record<string, string> = {
+  AAIP: 'Agencia de Acceso a la Información Pública',
+  BCRA: 'Banco Central de la República Argentina',
+  Justicia: 'Justicia Federal',
   AEPD: 'Agencia Española de Protección de Datos',
-  APDCAT: 'Autoridad Catalana de Protección de Datos',
-  CTPDA: 'Consejo de Transparencia y Protección de Datos de Andalucía',
-  AVPD: 'Autoridad Vasca de Protección de Datos',
-  DPC: 'Comisión de Protección de Datos de Irlanda',
 }
-const oficial = /(^|\.)(aepd\.es|apdcat\.cat|ctpdandalucia\.es|euskadi\.eus|dataprotection\.ie)$/
+const oficial = /(^|\.)(aaip\.gob\.ar|argentina\.gob\.ar|boletinoficial\.gob\.ar|bcra\.gob\.ar|aepd\.es)$/
 const casos = brechas.flatMap((b) => {
   if (!b.sancion) return []
   const { sancion: s } = b
@@ -63,16 +62,16 @@ const euros = (n: number) => numero(n) + ' €'
     <dl class="claves tres">
       <div>
         <dt>
-          de euros en multas de autoridades españolas
+          en multas aplicadas
           <small>
-            <b>{espanolas.length}</b> casos, antes de las reducciones
+            <b>{espanolas.length}</b> casos registrados
           </small>
         </dt>
         <dd>{numero(Math.round(total / 1e5) / 10)} M</dd>
       </div>
       <div>
         <dt>
-          de euros menos por pagar pronto o reconocer la responsabilidad
+          en reducciones o pagos voluntarios
           <small>
             en <b>{rebajadas.length}</b> casos
           </small>
@@ -118,11 +117,11 @@ const euros = (n: number) => numero(n) + ' €'
     </section>
 
     <section aria-labelledby="sin-multa">
-      <h2 id="sin-multa">Casos resueltos sin multa</h2>
+      <h2 id="sin-multa">Casos resueltos e infracciones</h2>
       <p class="aclaracion">
-        En España no se multa a las administraciones por incumplir la ley de protección de datos: la
-        autoridad declara la infracción y puede ordenar medidas. En los «procedimientos resueltos», el
-        resultado está en el documento y aún no lo hemos resumido en la ficha.
+        En Argentina, la autoridad de control (AAIP) aplica apercibimientos, sanciones y resoluciones
+        conforme al régimen de la Ley 25.326. En las entidades u organismos públicos se declara formalmente
+        la infracción al deber de seguridad y se ordenan medidas técnicas correctivas.
       </p>
       <ol class="filas">
         {otras.map(({ s, enlace, ...b }) => (
@@ -144,12 +143,9 @@ const euros = (n: number) => numero(n) + ' €'
     </section>
     <p class="note">
       «Qué pasó» es el titular de nuestra ficha, no el fundamento jurídico de la sanción: consúltalo en la
-      resolución. Reducciones:{' '}
-      <Externo href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a85">
-        artículo 85 de la Ley 39/2015
-      </Externo>. Administraciones:{' '}
-      <Externo href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a7-9">
-        artículo 77 de la Ley Orgánica 3/2018
+      resolución oficial citada. Régimen de sanciones:{' '}
+      <Externo href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm">
+        artículo 31 de la Ley 25.326
       </Externo>.
     </p>
   </div>

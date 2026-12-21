@@ -37,20 +37,20 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 const canonical = absolute(path)
 const image = absolute(home ? '/registro.png' : '/og' + (imagePath ?? path).slice(0, -1) + '.png')
 const imageAlt = home
-  ? 'brechas.es · Registro público de brechas de seguridad y exposición de datos personales en España'
+  ? 'brechas.ar · Registro público de brechas de seguridad y exposición de datos personales en Argentina'
   : article
     ? article.company + ' · ' + article.headline
     : title
 const publisher = {
   '@type': 'Organization',
   '@id': absolute('/#organizacion'),
-  name: 'brechas.es',
+  name: 'brechas.ar',
   url: absolute('/'),
   logo: absolute('/icon.svg'),
   founder: {
     '@type': 'Person',
     name: autor.nombre,
-    alternateName: 'midudev',
+    alternateName: 'ttSpeaker',
     sameAs: [autor.linkedin, autor.github],
   },
 }
@@ -70,9 +70,9 @@ const nested =
 const site = {
   '@type': 'WebSite',
   '@id': absolute('/#website'),
-  name: 'brechas.es',
+  name: 'brechas.ar',
   url: absolute('/'),
-  inLanguage: 'es-ES',
+  inLanguage: 'es-AR',
   publisher: { '@id': publisher['@id'] },
 }
 const page = {
@@ -120,7 +120,7 @@ const page = {
       isAccessibleForFree: true,
       license: dataset.licencia,
       creator: { '@type': 'Organization', name: 'Agencia Española de Protección de Datos' },
-      spatialCoverage: 'España',
+      spatialCoverage: 'Argentina',
       temporalCoverage: dataset.periodo,
       isBasedOn: dataset.fuentes,
       distribution: dataset.archivos.map(([encodingFormat, url]) => ({
@@ -196,7 +196,7 @@ const pie: [string, [string, string][]][] = [
     'Colabora',
     [
       ['Avisar de una brecha', '/avisar/'],
-      ['Código fuente', 'https://github.com/midudev/brechas.es'],
+      ['Código fuente', 'https://github.com/ttSpeaker/brechas.ar'],
     ],
   ],
 ]
@@ -223,7 +223,7 @@ const pie: [string, [string, string][]][] = [
       <>
         <link rel="canonical" href={canonical} />
         <meta name="robots" content="max-image-preview:large" />
-        <link rel="alternate" type="application/rss+xml" title="Últimas brechas · brechas.es" href={absolute('/rss.xml')} />
+        <link rel="alternate" type="application/rss+xml" title="Últimas brechas · brechas.ar" href={absolute('/rss.xml')} />
         {dataset?.archivos.map(([type, url]) => (
           <link rel="alternate" type={type} href={absolute(url)} />
         ))}
@@ -278,7 +278,7 @@ const pie: [string, [string, string][]][] = [
       ) : (
         <a href="/" class="brand">
           <Huella id="huella-g" width={30} height={32} />
-          brechas.es
+          brechas.ar
         </a>
       )}
       <nav aria-label="Principal">
@@ -291,13 +291,13 @@ const pie: [string, [string, string][]][] = [
             <Icon name="marcador" /> Mis empresas
           </a>
         )}
-        {path === '/estadisticas/' ? (
+        {path === '/sanciones/' ? (
           <a href="/" class="action">
             <Icon name="back" /> Portada
           </a>
         ) : (
-          <a href="/estadisticas/" class="action">
-            <Icon name="chart" /> Estadísticas
+          <a href="/sanciones/" class="action">
+            <Icon name="chart" /> Sanciones
           </a>
         )}
         {path === '/avisar/' ? (
@@ -340,16 +340,16 @@ const pie: [string, [string, string][]][] = [
               viewBox="0 0 72 76"
               aria-hidden="true"
               fill="none"
-              stroke="#c9201f"
+              stroke="#0072ce"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="3.6"
             >
               <use href="#huella-g" />
             </svg>
-            brechas.es
+            brechas.ar
           </a>
-          <p>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</p>
+          <p>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en Argentina</p>
         </div>
         <nav aria-label="Pie de página">
           {pie.map(([titulo, enlaces]) => (

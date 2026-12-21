@@ -317,19 +317,22 @@ footer .frame {
    cuánto crece cada anillo: menos en el logo pequeño de la cabecera y el pie. */
 .huella {
   --respira: 0.018;
-  --amarillo: #f5ae00;
+  --celeste: #0072ce;
+  --sol: #f6b40e;
+  stroke: var(--celeste, #0072ce);
   flex: none;
   overflow: visible;
 }
 .marca-agua {
-  --amarillo: #eeedeb;
+  --celeste: #eeedeb;
+  --sol: #eeedeb;
 }
 .huella path {
   transform-box: view-box;
   transform-origin: 36px 38px;
 }
 .amarillo {
-  stroke: var(--amarillo, #f5ae00);
+  stroke: var(--sol, #f6b40e);
 }
 .huella path:nth-child(1) {
   --anillo: 5;

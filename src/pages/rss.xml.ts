@@ -37,10 +37,10 @@ export const GET: APIRoute = ({ site }) => {
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
     `  <channel>\n` +
-    `    <title>brechas.es · Registro de brechas de seguridad</title>\n` +
+    `    <title>brechas.ar · Registro de brechas de seguridad</title>\n` +
     `    <link>${home}</link>\n` +
-    `    <description>Últimas brechas de seguridad y exposición de datos personales documentadas en España, ordenadas por la última revisión editorial.</description>\n` +
-    `    <language>es-ES</language>\n` +
+    `    <description>Últimas brechas de seguridad y exposición de datos personales documentadas en Argentina, ordenadas por la última revisión editorial.</description>\n` +
+    `    <language>es-AR</language>\n` +
     `    <atom:link href="${rssUrl}" rel="self" type="application/rss+xml" />\n` +
     (actualizado ? `    <lastBuildDate>${rfc822(actualizado)}</lastBuildDate>\n` : '') +
     xmlItems.join('\n') +

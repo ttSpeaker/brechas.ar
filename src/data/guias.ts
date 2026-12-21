@@ -1,9 +1,9 @@
 /** Datos expuestos con guía propia, del más delicado al menos. La letra los abrevia en /datos/registro.json. */
 export const datosConGuia = {
   salud: { letra: 's', ruta: '/guias/salud/', nombre: 'Datos de salud', tuyo: 'tus datos de salud' },
-  dni: { letra: 'd', ruta: '/guias/dni/', nombre: 'DNI, NIE o pasaporte', tuyo: 'tu DNI' },
+  dni: { letra: 'd', ruta: '/guias/dni/', nombre: 'DNI o pasaporte', tuyo: 'tu DNI' },
   tarjeta: { letra: 't', ruta: '/guias/tarjeta/', nombre: 'Tarjeta bancaria', tuyo: 'tu tarjeta' },
-  iban: { letra: 'i', ruta: '/guias/iban/', nombre: 'IBAN', tuyo: 'tu IBAN' },
+  iban: { letra: 'i', ruta: '/guias/iban/', nombre: 'CBU o CVU', tuyo: 'tu CBU o CVU' },
   contrasena: { letra: 'c', ruta: '/guias/contrasena/', nombre: 'Contraseña', tuyo: 'tu contraseña' },
   contacto: {
     letra: 'm',

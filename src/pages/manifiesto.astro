@@ -3,7 +3,6 @@ import Layout from '../components/Layout.astro'
 import '../styles/articulo.css'
 import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
-import { autor } from '../data/autor'
 const puntos = [
   [
     'Información inmediata',
@@ -52,7 +51,7 @@ const puntos = [
         viewBox="0 0 72 76"
         aria-hidden="true"
         fill="none"
-        stroke="#c9201f"
+        stroke="#0072ce"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="3.6"
@@ -63,7 +62,7 @@ const puntos = [
     </div>
     <p>Tenemos que hablar. Necesitamos un cambio urgente en este país.</p>
     <p>
-      Otra semana, otro correo. Esta vez puede ser de Renfe, Redsys, Sanitas, LaLiga, Naturgy o Endesa.
+      Otra semana, otro correo. Esta vez puede ser del RENAPER, PAMI, Cencosud, Telecom o la ANSV.
       Nos escriben para decirnos que nuestros datos han podido quedar expuestos.
     </p>
     <p>
@@ -94,14 +93,15 @@ const puntos = [
     </p>
     <div class="firma">
       <p>
-        Soy Miguel Ángel Durán, midudev, programador y divulgador. He creado brechas.es porque estoy
-        cansado de recibir estos correos. Lo pago todo yo y el código es abierto: cualquiera puede
-        revisarlo o corregirlo.
+        brechas.ar es una iniciativa comunitaria e independiente basada en brechas.es, proyecto creado
+        por Miguel Ángel Durán (midudev). Nuestro objetivo es documentar las brechas de seguridad que
+        afectan a personas en Argentina. El código es abierto: cualquiera puede revisarlo, auditarlo
+        o aportar casos documentados con fuentes públicas.
       </p>
       <p class="enlaces">
-        <Externo href={autor.linkedin}>LinkedIn</Externo>
-        <Externo href={autor.github}>GitHub</Externo>
-        <a href="/criterios/#responsable">Cómo se financia</a>
+        <Externo href="https://github.com/ttSpeaker/brechas.ar">GitHub (brechas.ar)</Externo>
+        <Externo href="https://github.com/midudev/brechas.es">Proyecto original (brechas.es)</Externo>
+        <a href="/criterios/#responsable">Criterios y privacidad</a>
       </p>
     </div>
     <a class="history" href="/#registro">

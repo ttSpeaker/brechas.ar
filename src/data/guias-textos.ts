@@ -18,380 +18,324 @@ export interface Guia {
 /** Última vez que se contrastaron las guías con sus fuentes. */
 export const revisionGuias = '2026-12-21'
 
-const ley = 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16036'
-const reclamarBanco =
-  'https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/consultasreclama/comorealizarrecl/'
-const denunciar = 'https://denuncias.policia.es/OVD/'
-const denunciarGuardiaCivil = 'https://guardiacivil.sede.gob.es/procedimiento/portada?idProc=132687'
+const leyProteccionDatos = 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm'
+const leyTarjetas = 'https://servicios.infoleg.gob.ar/infolegInternet/anexos/55000-59999/55514/texact.htm'
+const reclamarBCRA = 'https://www.bcra.gob.ar/BCRAyVos/Reclamos-no-resueltos.asp'
+const centralDeudores = 'https://www.bcra.gob.ar/BCRAyVos/cenusu.asp'
+const denunciarUFECI = 'https://www.mpf.gob.ar/ufeci/'
+const reclamarAAIP = 'https://www.argentina.gob.ar/aaip/datospersonales/reclama'
 
 export const guias: Record<Dato, Guia> = {
   dni: {
-    titulo: 'Qué hago si se ha filtrado mi DNI, NIE o pasaporte',
+    titulo: 'Qué hago si se ha filtrado mi DNI o pasaporte',
     descripcion:
-      'Cómo comprobar si alguien ha pedido un préstamo o abierto una cuenta con tu DNI: informe CIRBE, ficheros de morosos, Phishing Alert y qué hacer si ya ha pasado.',
+      'Cómo comprobar si alguien pidió un crédito o abrió una cuenta con tu DNI: Central de Deudores del BCRA, informes crediticios y cómo denunciar.',
     entrada: [
-      'Con tu nombre y tu número de DNI, alguien puede intentar pedir un préstamo, contratar una línea o darse de alta en un servicio en tu lugar. Si también se ha filtrado la foto del documento, lo tiene más fácil.',
-      'El número no cambia al renovar el DNI. Por eso lo más útil es vigilar si alguien lo usa.',
+      'Con tu nombre, número de DNI y número de trámite, alguien puede intentar solicitar préstamos, abrir billeteras virtuales o contratar servicios a tu nombre.',
+      'El número de DNI no cambia al renovarlo. Por eso lo más útil es vigilar periódicamente si alguien lo utiliza.',
     ],
     ahora: [
       [
-        'Guarda el aviso de la empresa',
-        'Mira si habla solo del número o también de una copia del documento. Conserva el correo o la carta: te servirá para demostrar de dónde salieron tus datos.',
+        'Guarda el aviso o la evidencia de la brecha',
+        'Conserva capturas o correos donde conste la exposición: te servirá como prueba para desconocer créditos o trámites fraudulentos.',
       ],
       [
-        'Pide tu informe CIRBE',
-        'Muestra los préstamos y avales que bancos y financieras tienen a tu nombre. Es gratis y lo da el Banco de España [por internet](https://sedeelectronica.bde.es/sede/es/tramites/solicitud-informes-riesgos-cirbe-p58.html), con certificado electrónico o Cl@ve avanzada. También puedes pedirlo en persona o por correo. Se actualiza una vez al mes, así que repite la consulta pasados unos meses.',
+        'Consulta la Central de Deudores del BCRA',
+        `Muestra los préstamos, tarjetas y cheques que bancos y entidades financieras tienen a tu nombre. La consulta es gratuita, inmediata y pública en el [sitio oficial del BCRA](${centralDeudores}) solo con tu CUIT o CUIL.`,
       ],
       [
-        'Pregunta en los ficheros de morosos',
-        'Un préstamo rápido puede no salir en la CIRBE, porque no todas las empresas que prestan dinero declaran allí. Si alguien lo pidió por ti y no lo pagó, es posible que te hayan apuntado como moroso. Consultarlo es gratis en [ASNEF](https://www2.equifax.es/consumidores/eDerechos) y en [Badexcug](https://portaldelconsumidor.experian.es/portal-web-arco).',
+        'Ejerce tu derecho de acceso en informes crediticios',
+        `Cada 6 meses tienes derecho gratuito por la [Ley 25.326](${leyProteccionDatos}) a acceder a tu informe en Veraz (Equifax), Nosis o Fidelitas para confirmar que no existan deudas a tu nombre.`,
       ],
       [
-        'Activa Phishing Alert',
-        'Te avisa si alguien abre una cuenta de juego en línea con tus datos. Es un [servicio del Estado](https://www.ordenacionjuego.es/participantes-juego/juego-autorizado/alerta-suplantacion-identidad) para mayores de edad con DNI o NIE que viven en España, aunque no jueguen. El alta se hace por internet con certificado electrónico o con un formulario en papel que puedes entregar en Correos. Solo avisa: no bloquea la cuenta.',
+        'Monitorea tus billeteras virtuales y trámites',
+        'Verifica periódicamente en Mi Argentina y en tus billeteras electrónicas que no se hayan generado solicitudes ni vinculaciones no autorizadas.',
       ],
       [
-        'No envíes otra copia de tu DNI',
-        'Desconfía de quien te la pida para «comprobar si estás afectado». Si algún día tienes que mandar una, tapa lo que no haga falta y escribe encima para qué es y la fecha.',
+        'No compartas fotos del DNI ni el número de trámite',
+        'Desconfía de quien te lo pida por mensaje o WhatsApp. Si debes enviarlo para un trámite legítimo, añade una marca de agua indicando destinatario y fecha.',
       ],
     ],
     usado: {
       titulo: 'Si ya han usado tu identidad',
       pasos: [
         [
-          'Denuncia',
-          'Ve a una comisaría o a un puesto de la Guardia Civil: la suplantación de identidad no se puede denunciar por internet. Lleva el aviso de la brecha y todo lo que demuestre que no fuiste tú.',
+          'Radica la denuncia penal',
+          `Presenta la denuncia por estafa y usurpación de identidad ante la [UFECI](${denunciarUFECI}) (denunciasufeci@mpf.gov.ar) o en la fiscalía de turno de tu jurisdicción.`,
         ],
         [
-          'Escribe a la empresa que te reclama',
-          'Envíale la denuncia y pide que anule el contrato y borre tus datos. Si te han apuntado en un fichero de morosos, pide también que te quiten. La AEPD [explica los pasos](https://www.aepd.es/preguntas-frecuentes/7-solvencia-patrimonial/FAQ-0708-una-empresa-de-recobros-me-esta-reclamando-una-deuda-que-no-es-mia).',
+          'Intima a la empresa que reclama la deuda',
+          'Envíale copia de la denuncia penal intimando a anular el contrato fraudulento y a eliminar tus datos de sus registros deudores.',
         ],
         [
-          'Reclama ante la AEPD',
-          'Puedes hacerlo si la empresa o el fichero no te hacen caso. Antes tienes que haberles escrito.',
+          'Reclama ante la AAIP',
+          `Si la empresa o el buró crediticio no rectifican o eliminan el registro irregular en 5 días hábiles, inicia un reclamo ante la [Agencia de Acceso a la Información Pública](${reclamarAAIP}).`,
         ],
       ],
     },
     innecesario: [
-      'Renovar el DNI no cambia el número. Solo hace falta si has perdido el documento, te lo han robado o va a caducar.',
-      'No pagues a una empresa para que consulte los ficheros de morosos por ti: es gratis.',
+      'Renovar el DNI no cambia tu número de documento; solo actualiza el número de trámite.',
+      'No pagues a gestores privados para consultar tus informes crediticios: la consulta en el BCRA y la Ley 25.326 son gratuitas.',
     ],
     fuentes: [
-      [
-        'Banco de España · Informe de riesgos de la CIRBE',
-        'https://sedeelectronica.bde.es/sede/es/tramites/solicitud-informes-riesgos-cirbe-p58.html',
-      ],
-      [
-        'Banco de España · Preguntas frecuentes sobre la CIRBE (PDF)',
-        'https://clientebancario.bde.es/f/webcb/RCL/ProductosServiciosBancarios/CIRBE/Preguntas_frecuentes_CIR.pdf',
-      ],
-      [
-        'Ordenación del Juego · Phishing Alert',
-        'https://www.ordenacionjuego.es/participantes-juego/juego-autorizado/alerta-suplantacion-identidad',
-      ],
-      [
-        'AEPD · Me reclaman una deuda que no es mía',
-        'https://www.aepd.es/preguntas-frecuentes/7-solvencia-patrimonial/FAQ-0708-una-empresa-de-recobros-me-esta-reclamando-una-deuda-que-no-es-mia',
-      ],
-      ['Equifax · Consulta del fichero ASNEF', 'https://www2.equifax.es/consumidores/eDerechos'],
+      ['BCRA · Consulta en la Central de Deudores', centralDeudores],
+      ['AAIP · Reclamos por datos personales', reclamarAAIP],
+      ['InfoLEG · Ley 25.326 de Protección de los Datos Personales', leyProteccionDatos],
     ],
   },
   iban: {
-    titulo: 'Qué hago si se ha filtrado mi IBAN',
+    titulo: 'Qué hago si se ha filtrado mi CBU o CVU',
     descripcion:
-      'Qué pueden hacer con tu número de cuenta, cómo devolver un recibo que no reconoces y cómo pedir a tu banco que solo acepte los de las empresas que elijas.',
+      'Qué pueden hacer con tu cuenta o alias, cómo frenar débitos automáticos no reconocidos (stop debit) y cómo reclamar ante el banco o el BCRA.',
     entrada: [
-      'Con el IBAN nadie puede entrar en tu cuenta ni hacer una transferencia. Se usa a diario para cobrar una nómina o pagar un recibo.',
-      'Hay dos riesgos: que alguien cargue en ella recibos que no son tuyos y que te llamen haciéndose pasar por tu banco.',
+      'Con tu CBU, CVU o alias nadie puede ingresar directamente a tu cuenta bancaria ni hacer transferencias.',
+      'Los riesgos principales son débitos directos indebidos o que te contacten mediante estafas telefónicas simulando ser de tu entidad bancaria.',
     ],
     ahora: [
       [
-        'Activa los avisos de cargo',
-        'Tu banco puede enviarte una notificación con cada recibo. Es la forma más rápida de enterarte.',
+        'Activa las notificaciones en tu home banking',
+        'Configura alertas automáticas por correo electrónico o aplicación móvil para cada movimiento o débito.',
       ],
       [
-        'Revisa los recibos de los próximos meses',
-        'Mira también los pequeños. Un cargo de pocos euros con un nombre que no te suena puede ser una prueba.',
+        'Revisa periódicamente los débitos adheridos',
+        'Revisa los débitos automáticos y las solicitudes de DEBIN pendientes en tu aplicación bancaria.',
       ],
       [
-        'Devuelve los que no reconozcas',
-        `Suele hacerse desde la aplicación del banco. Si no autorizaste el recibo, tienes [hasta 13 meses](${ley}), pero pídelo en cuanto lo veas. Si lo autorizaste, puedes devolverlo durante 8 semanas sin dar explicaciones.`,
+        'Aplica Stop Debit o solicita la reversión',
+        'Si ves un débito directo que no reconoces, tienes derecho a solicitar el stop debit y a pedir la reversión dentro de los 30 días corridos según la normativa del BCRA.',
       ],
       [
-        'Pide a tu banco que filtre los recibos',
-        'Es un derecho poco conocido. Puedes ordenarle que bloquee los de una empresa, que solo acepte los de las que tú digas o que ponga un límite de importe. Está en el [artículo 5 del reglamento europeo](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32012R0260) de transferencias y recibos.',
-      ],
-      [
-        'Cuelga si te llama «tu banco»',
-        'Que sepan tu nombre y tu cuenta no prueba nada. Llama tú al número que aparece en tu tarjeta o en la aplicación. Tu banco nunca te pedirá una clave, un código ni que muevas el dinero a una «cuenta segura».',
+        'Desconfía de llamados de supuestos empleados bancarios',
+        'Ningún banco ni billetera virtual te llamará para solicitarte claves, tokens de seguridad ni pedirte transferencias a cuentas de terceros.',
       ],
     ],
     usado: {
-      titulo: 'Si ya te han cobrado algo',
+      titulo: 'Si ya te han debitado dinero sin autorización',
       pasos: [
         [
-          'Pide la devolución al banco',
-          `Debe devolverte el dinero de un cargo que no autorizaste [a más tardar el siguiente día hábil](${ley}), salvo que sospeche de un fraude y lo comunique al Banco de España.`,
+          'Pide la reversión al banco',
+          'Presenta el reclamo formal de desconocimiento del débito ante tu banco o billetera virtual por sus canales de atención al cliente.',
         ],
         [
-          'Reclama si se niega',
-          `Escribe primero a su servicio de atención al cliente. Si no lo resuelve, [reclama ante el Banco de España](${reclamarBanco}).`,
+          'Reclama ante el BCRA',
+          `Si el banco no te devuelve el importe debitado indebidamente, inicia tu reclamo formal ante la [Gerencia de Protección al Usuario de Servicios Financieros del BCRA](${reclamarBCRA}).`,
         ],
         [
-          'Denuncia',
-          `Si no sabes cómo se hicieron los cargos, puedes hacerlo por internet en la [Guardia Civil](${denunciarGuardiaCivil}) con el extracto del banco, entrando con certificado digital, DNI electrónico o Cl@ve. Si no, ve a una comisaría o a un puesto de la Guardia Civil. Guarda una copia.`,
+          'Denuncia ante la fiscalía',
+          `Si fuiste víctima de un delito informático, radica la denuncia penal ante la [UFECI](${denunciarUFECI}).`,
         ],
       ],
     },
     innecesario: [
-      'No hace falta cambiar de cuenta. Plantéatelo solo si siguen llegando recibos que no son tuyos y el banco no los frena.',
+      'No es necesario cerrar la cuenta bancaria inmediatamente; alcanza con frenar los débitos indebidos y monitorear los saldos.',
     ],
     fuentes: [
-      ['BOE · Ley de servicios de pago (artículos 43 a 49)', ley],
-      [
-        'EUR-Lex · Reglamento (UE) 260/2012, artículo 5',
-        'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32012R0260',
-      ],
-      [
-        'Banco de España · Recibos domiciliados',
-        'https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/serviciospago/Adeudos_domiciliados.html',
-      ],
+      ['BCRA · Protección al usuario de servicios financieros', reclamarBCRA],
+      ['InfoLEG · Normativa del sistema de pagos y cuentas bancarias', leyProteccionDatos],
     ],
   },
   tarjeta: {
     titulo: 'Qué hago si se ha filtrado mi tarjeta bancaria',
     descripcion:
-      'Cuándo hay que anular la tarjeta, cómo vigilar los cargos y qué plazo tiene el banco para devolverte una compra que no has hecho.',
+      'Cuándo hay que pausar la tarjeta, cómo impugnar compras no reconocidas bajo la Ley de Tarjetas de Crédito y cómo reclamar ante el banco.',
     entrada: [
-      'Depende de lo que haya salido. Con el número completo, la caducidad y el código de seguridad, alguien puede intentar comprar por internet.',
-      'Con los cuatro últimos números no se puede pagar, pero sí hacer más creíble una llamada falsa de tu banco.',
+      'Con el número completo, fecha de caducidad y código de seguridad (CVV), alguien puede intentar realizar compras online a tu nombre.',
+      'Si solo se filtraron los últimos cuatro números, no pueden operar con ella.',
     ],
     ahora: [
       [
-        'Anula la tarjeta si ha salido el número completo',
-        'Pide otra desde la aplicación del banco o por teléfono. Si no puedes hacerlo ahora, bloquéala: casi todas las aplicaciones dejan apagarla y encenderla.',
+        'Pausa o anula la tarjeta de inmediato',
+        'Ingresa a la aplicación de tu banco para "apagar" la tarjeta o comunícate al número de denuncias de la emisora (Visa, Mastercard, Cabal) para solicitar su reemplazo.',
       ],
-      ['Activa los avisos de cada compra', 'Así verás al momento un pago que no has hecho.'],
+      ['Activa avisos en tiempo real', 'Recibe alertas por cada consumo para detectar operaciones no autorizadas al instante.'],
       [
-        'Revisa los movimientos',
-        'Fíjate también en los importes pequeños: a veces se usan para comprobar si la tarjeta funciona antes de hacer una compra grande.',
-      ],
-      [
-        'No apruebes compras que no reconozcas',
-        'Si la aplicación del banco te pide confirmar un pago que no has hecho, recházalo y llama tú al banco. Nadie del banco te pedirá que apruebes una operación para anularla.',
+        'Impugna los consumos desconocidos en el plazo legal',
+        `Dispones de 30 días desde la recepción del resumen para impugnar por escrito o vía home banking cualquier cargo no realizado, conforme a la [Ley 25.065 de Tarjetas de Crédito](${leyTarjetas}).`,
       ],
       [
-        'Cambia la tarjeta en tus suscripciones',
-        'Con la nueva, actualiza los servicios que pagas cada mes para que no se corten. Hazlo entrando tú en cada web.',
+        'No valides tokens ni operaciones sospechosas',
+        'Si te llega una solicitud de validación para un pago que no estás haciendo, recházala de inmediato.',
       ],
     ],
     usado: {
       titulo: 'Si ya te han hecho un cargo',
       pasos: [
         [
-          'Avisa al banco cuanto antes',
-          `Debe devolverte el dinero de una compra que no autorizaste [a más tardar el siguiente día hábil](${ley}), salvo que sospeche de un fraude y lo comunique al Banco de España. El plazo máximo para avisar es de 13 meses.`,
+          'Impugna el resumen formalmente',
+          `Presenta el desconocimiento según los artículos 24 a 28 de la [Ley 25.065](${leyTarjetas}). El emisor debe emitir acuse de recibo y no puede exigir el pago de los cargos cuestionados mientras dure la investigación.`,
         ],
         [
-          'Conoce lo que te toca pagar',
-          'Si solo han usado los datos de la tarjeta por internet y avisas enseguida, no tienes que asumir nada, salvo que haya habido una negligencia grave por tu parte.',
+          'Reclama ante el BCRA o Defensa del Consumidor',
+          `Si la entidad bancaria no responde en término, puedes recurrir al [BCRA](${reclamarBCRA}) o a la Dirección Nacional de Defensa del Consumidor.`,
         ],
         [
-          'Denuncia',
-          `Si no sabes cómo se hicieron los cargos, puedes hacerlo por internet con el extracto del banco. En la [Policía Nacional](${denunciar}), si no la firmas con certificado o Cl@ve, tienes 72 horas para firmarla en comisaría. En la [Guardia Civil](${denunciarGuardiaCivil}) hay que entrar con certificado digital, DNI electrónico o Cl@ve. El banco puede pedirte una copia.`,
-        ],
-        [
-          'Reclama si el banco se niega',
-          `Escribe a su servicio de atención al cliente y, si no lo resuelve, [al Banco de España](${reclamarBanco}).`,
+          'Denuncia penal',
+          `En caso de estafa con compras fraudulentas, realiza la denuncia penal correspondiente ante la [UFECI](${denunciarUFECI}).`,
         ],
       ],
     },
     innecesario: [
-      'Si lo que ha salido es una tarjeta de puntos o de cliente, no hay que anular nada en el banco.',
-      'No hace falta cambiar de cuenta: la tarjeta nueva llevará otro número.',
+      'No hace falta cambiar de cuenta bancaria: la nueva tarjeta emitida tendrá una numeración distinta.',
     ],
     fuentes: [
-      ['BOE · Ley de servicios de pago (artículos 43 a 46)', ley],
-      ['Banco de España · Cómo reclamar', reclamarBanco],
+      ['InfoLEG · Ley 25.065 de Tarjetas de Crédito (artículos 24 a 28)', leyTarjetas],
+      ['BCRA · Canales de reclamo bancario', reclamarBCRA],
     ],
   },
   contrasena: {
     titulo: 'Qué hago si se ha filtrado mi contraseña',
     descripcion:
-      'Dónde hay que cambiarla primero, por qué no basta con añadir un número y cómo proteger tus otras cuentas con un gestor, doble factor y claves de acceso.',
+      'Dónde hay que cambiarla primero, por qué no basta con añadir un número y cómo proteger tus cuentas con un gestor, doble factor y passkeys.',
     entrada: [
-      'El riesgo no está solo en esa web. Quien consigue tu correo y tu contraseña los prueba en muchas otras: el correo, las redes, las tiendas.',
-      'Que la empresa diga que estaba cifrada ayuda, pero no lo resuelve. Si era corta o común, se puede averiguar.',
+      'El riesgo principal radica en la reutilización: los ciberdelincuentes prueban credenciales filtradas en servicios de correo, redes sociales y plataformas financieras.',
+      'Si la contraseña era corta o predecible, los atacantes la descifran rápidamente mediante diccionarios y fuerza bruta.',
     ],
     ahora: [
       [
         'Cámbiala en la web afectada',
-        'Escribe tú la dirección. No uses el enlace de un mensaje, aunque parezca el aviso de la empresa.',
+        'Ingresa directamente escribiendo la URL oficial en el navegador, sin usar enlaces provenientes de correos o mensajes.',
       ],
       [
-        'Cámbiala donde la repitieras',
-        'Empieza por tu correo electrónico. Quien entra en él puede pedir una contraseña nueva en casi todas las demás cuentas.',
+        'Cámbiala en las cuentas donde la repetías',
+        'Comienza por tu correo electrónico principal, ya que desde allí se gestiona la recuperación de casi todas las demás cuentas.',
       ],
       [
-        'Que la nueva sea distinta de verdad',
-        'Añadir un 0 al final, cambiar una letra o poner el año no basta: quien tiene la anterior también prueba esas variaciones. Usa al menos 12 caracteres, o varias palabras sueltas.',
+        'Utiliza contraseñas robustas y únicas',
+        'No reutilices contraseñas ni uses variaciones simples. Utiliza al menos 14 caracteres combinando palabras o recurre a un gestor de contraseñas.',
       ],
       [
         'Usa un gestor de contraseñas',
-        'Crea y recuerda una distinta para cada web, y tú solo memorizas una. Tu móvil o tu navegador ya llevan uno: Apple, Google, Microsoft y Firefox incluyen el suyo. También hay aplicaciones aparte, como Bitwarden, KeePassXC, 1Password o Proton Pass. Cualquiera de ellos es mejor que repetir contraseña.',
+        'Herramientas como Bitwarden, 1Password, KeePassXC o los gestores integrados de tu navegador facilitan el uso de claves únicas para cada servicio.',
       ],
       [
-        'Activa la verificación en dos pasos',
-        'Aunque alguien tenga tu contraseña, le faltará el segundo paso. Mejor con una aplicación o una llave física que con un SMS, pero con un SMS ya es mucho mejor que sin nada.',
+        'Activa la autenticación en dos factores (2FA)',
+        'Prioriza aplicaciones autenticadoras (Google Authenticator, Aegis, Authy) o llaves de seguridad físicas antes que mensajes de texto (SMS).',
       ],
       [
-        'Prueba las claves de acceso',
-        'En inglés se llaman «passkeys». Entras con la huella, la cara o el PIN del móvil y [no hay contraseña que robar](https://www.incibe.es/ciudadania/blog/passkeys-inicia-sesion-sin-contrasenas-de-forma-segura). Cada vez más webs las ofrecen en los ajustes de seguridad.',
+        'Adopta claves de acceso (Passkeys)',
+        'Permiten iniciar sesión de forma segura utilizando biometría (huella o rostro) o el PIN del dispositivo, eliminando el riesgo de robo de contraseña.',
       ],
     ],
     usado: {
-      titulo: 'Si ya han entrado en una cuenta',
+      titulo: 'Si ya han ingresado a una de tus cuentas',
       pasos: [
         [
-          'Échalos',
-          'Cambia la contraseña y cierra todas las sesiones abiertas. Suele estar en los ajustes de seguridad.',
+          'Cierra todas las sesiones abiertas',
+          'Cambia la contraseña de inmediato y utiliza la opción de cerrar sesión en todos los dispositivos desde la configuración de seguridad.',
         ],
         [
-          'Revisa lo que hayan podido dejar',
-          'Comprueba el teléfono y el correo de recuperación. En el correo, mira también si hay reenvíos o filtros que no has creado.',
+          'Revisa métodos de recuperación',
+          'Comprueba que no hayan modificado el correo de recuperación, el número telefónico ni configurado reglas de reenvío ocultas.',
         ],
-        ['Avisa a tus contactos', 'Es habitual que escriban en tu nombre para pedir dinero o códigos.'],
+        ['Alerta a tus contactos', 'Es habitual que los atacantes intenten pedir dinero o transferencias en tu nombre.'],
         [
-          'Si no puedes entrar',
-          'Usa el formulario de recuperación del servicio y llama al [017](tel:017), la línea gratuita de INCIBE.',
+          'Pide asistencia técnica o judicial',
+          `Si se trata de una cuenta bancaria o sensible, denuncia ante la [UFECI](${denunciarUFECI}).`,
         ],
       ],
     },
     innecesario: [
-      'No escribas tu contraseña en una web que prometa decirte si se ha filtrado. Para saber en qué filtraciones conocidas aparece tu correo, usa [Have I Been Pwned](https://haveibeenpwned.com/), que es gratis y está en inglés.',
+      'No ingreses tus contraseñas en páginas que afirmen verificar si fueron filtradas. Para comprobar si tu correo figura en filtraciones públicas utiliza servicios reconocidos como Have I Been Pwned.',
     ],
     fuentes: [
-      [
-        'INCIBE · Claves de acceso',
-        'https://www.incibe.es/ciudadania/blog/passkeys-inicia-sesion-sin-contrasenas-de-forma-segura',
-      ],
-      [
-        'INCIBE · Política de contraseñas (PDF)',
-        'https://www.incibe.es/sites/default/files/contenidos/politicas/documentos/2024/Contrase%C3%B1as_Pol%C3%ADtica%20de%20seguridad_2024.pdf',
-      ],
+      ['UFECI · Recomendaciones de seguridad informática', denunciarUFECI],
     ],
   },
   contacto: {
     titulo: 'Qué hago si se ha filtrado mi teléfono, correo o dirección',
     descripcion:
-      'Cómo reconocer las llamadas, los SMS y los correos falsos que llegan tras una filtración, y qué hacer si te quedas sin cobertura o ya has dado tus datos.',
+      'Cómo reconocer llamadas, SMS y correos falsos que llegan tras una filtración, y qué hacer ante sospechas de clonación de SIM (SIM swapping).',
     entrada: [
-      'Es lo que más se filtra y lo que más se usa para engañar. El mensaje falso puede llevar tu nombre, tu dirección o tu último pedido y parecer auténtico.',
+      'Los datos de contacto son los más comúnmente comercializados para desplegar campañas dirigidas de phishing, smishing y suplantación de identidad.',
     ],
     ahora: [
       [
-        'Desconfía aunque acierten',
-        'Que sepan tu nombre, tu dirección o lo que compraste no prueba nada: pueden haberlo sacado de la filtración.',
+        'Desconfía de comunicaciones no solicitadas',
+        'El hecho de que el interlocutor conozca tu nombre, DNI o domicilio no acredita su legitimidad.',
       ],
       [
-        'No pulses el enlace',
-        'Abre tú la aplicación o escribe tú la dirección de la web. Si el aviso es cierto, lo verás allí.',
+        'Nunca hagas clic en enlaces de mensajes o correos',
+        'Accede siempre a los servicios oficiales ingresando manualmente la dirección web o mediante su aplicación oficial.',
       ],
       [
-        'Cuelga y llama tú',
-        'El número que aparece en la pantalla se puede falsificar. Busca el teléfono en la web oficial, en un contrato o en tu tarjeta. No des nunca un código que te llegue por SMS.',
+        'Corta la comunicación y verifica por canales oficiales',
+        'Los atacantes pueden falsificar el identificador de llamada (spoofing). Llama tú al número oficial publicado por la entidad.',
       ],
       [
-        'Si te quedas sin cobertura sin motivo, actúa rápido',
-        'Alguien puede haber conseguido un duplicado de tu SIM para recibir tus SMS. Llama a tu operadora desde otro teléfono y después a tu banco.',
+        'Atento a la pérdida repentina de señal móvil (SIM swapping)',
+        'Si tu teléfono pierde cobertura de forma imprevista y prolongada, comunícate de inmediato con tu compañía de telefonía móvil y tu banco para prevenir el desvío de SMS.',
       ],
       [
-        'Quita los SMS de tus cuentas importantes',
-        'Si el correo o el banco te dejan verificar el acceso con una aplicación o una clave de acceso, úsala en lugar del SMS.',
-      ],
-      [
-        'No aceptes paquetes que no esperas',
-        'Sobre todo si hay que pagar al recibirlos. Desconfía también de las cartas con un código QR que piden un pago o tus claves.',
+        'Migra tus factores de autenticación lejos de SMS',
+        'Reemplaza la verificación por SMS por aplicaciones autenticadoras o passkeys en tus cuentas principales.',
       ],
     ],
     usado: {
-      titulo: 'Si ya has pulsado o has dado datos',
+      titulo: 'Si ya facilitaste información sensible',
       pasos: [
-        ['Datos del banco', 'Llama a tu banco, bloquea la tarjeta y revisa los movimientos.'],
+        ['Datos bancarios', 'Comunícate de inmediato con tu entidad financiera para bloquear tarjetas y accesos a home banking.'],
         [
-          'Una contraseña',
-          'Cámbiala ahora mismo en esa web y en las que la repitieras. Tienes los pasos en [la guía de contraseñas](/guias/contrasena/).',
+          'Contraseñas comprometidas',
+          'Modifica la clave de inmediato en el servicio afectado y en cualquier otra cuenta donde la hubieses repetido.',
         ],
         [
-          'Guarda las pruebas',
-          `Haz capturas del mensaje, del número y de la web. Si has perdido dinero, denuncia en una comisaría o un puesto de la Guardia Civil. Si te cobraron sin que tú pagaras, también puedes hacerlo por internet en la [Guardia Civil](${denunciarGuardiaCivil}).`,
-        ],
-        [
-          'Pide ayuda',
-          'El [017](tel:017) de INCIBE es gratuito. También atiende por WhatsApp, en el 900 116 117.',
+          'Conserva registros y pruebas',
+          `Guarda capturas de pantalla, remitentes, números telefónicos y radicá la denuncia penal ante la [UFECI](${denunciarUFECI}).`,
         ],
       ],
     },
     innecesario: [
-      'No hace falta cambiar de número ni de correo, salvo que recibas tantos mensajes que ya no puedas usarlos.',
-      'La Lista Robinson reduce la publicidad, pero no frena a quien te quiere estafar.',
+      'No es necesario cambiar tu número telefónico ni tu correo de forma preventiva, salvo que el volumen de hostigamiento lo torne inviable.',
     ],
     fuentes: [
-      ['INCIBE · Línea de ayuda 017', 'https://www.incibe.es/linea-de-ayuda-en-ciberseguridad'],
-      [
-        'INCIBE · Duplicado de la tarjeta SIM',
-        'https://www.incibe.es/ciudadania/blog/por-que-un-ciberdelincuente-le-interesa-duplicar-tu-tarjeta-sim',
-      ],
+      ['UFECI · Prevención de ciberestafas y SIM swapping', denunciarUFECI],
     ],
   },
   salud: {
     titulo: 'Qué hago si se han filtrado mis datos de salud',
     descripcion:
-      'Qué preguntar al centro o a la aseguradora, qué hacer si te amenazan con publicar tu historial y cómo reclamar si la filtración te ha causado un daño.',
+      'Qué exigir al centro médico o prepaga, qué recaudos tomar ante extorsiones y cómo denunciar la filtración de datos sensibles.',
     entrada: [
-      'Un diagnóstico no se puede cambiar como una contraseña. Alguien puede usarlo para chantajearte, para ofrecerte un tratamiento falso o para hacerse pasar por tu centro médico.',
-      'La ley protege estos datos más que otros. Si la brecha supone un alto riesgo para ti, la entidad tiene que avisarte.',
+      'Los datos relativos a la salud (diagnósticos, historias clínicas, recetas) constituyen datos sensibles según el artículo 2 de la Ley 25.326 y gozan de tutela legal agravada.',
+      'Las organizaciones que los custodian están obligadas a implementar estrictas medidas de seguridad técnica y organizativa.',
     ],
     ahora: [
       [
-        'Pregunta qué ha salido exactamente',
-        'No es lo mismo una cita que un informe o una imagen. Puedes usar el texto de [Pregunta a la empresa](/guias/#preguntar) y pedir que te digan qué documentos tuyos están afectados.',
+        'Solicita información detallada a la entidad',
+        'Pide por escrito que te especifiquen qué tipo de registros fueron expuestos (si historias clínicas completas, prescripciones médicas o meros turnos). Puedes utilizar nuestra plantilla de [derecho de acceso](/guias/#preguntar).',
       ],
       [
-        'No pagues si te amenazan',
-        'Pagar no garantiza que borren nada. Guarda el mensaje, no contestes y denuncia en una comisaría o un puesto de la Guardia Civil: las amenazas no se pueden denunciar por internet.',
+        'No accedas a extorsiones ni pagos',
+        `Pagar no garantiza la eliminación de la información. Si recibes mensajes extorsivos, no respondas y presenta la denuncia inmediata ante la [UFECI](${denunciarUFECI}) o la fiscalía de turno.`,
       ],
       [
-        'Comprueba las citas, los cobros y los resultados',
-        'Si recibes una llamada o un mensaje que no esperabas, cuelga y llama tú al centro por su teléfono habitual.',
+        'Desconfía de comunicaciones médicas no habituales',
+        'Si te contactan para ofrecerte tratamientos milagrosos o pedir pagos adelantados por estudios, comunícate directamente con tu prestador habitual.',
       ],
       [
-        'No busques los archivos filtrados',
-        'Pueden llevar virus y contienen datos de otras personas. Si necesitas saber si estás, pregunta a la entidad.',
+        'No descargues archivos procedentes de filtraciones',
+        'Suelen contener malware y vulneran la intimidad de terceras personas.',
       ],
     ],
     usado: {
-      titulo: 'Si tus datos están publicados o te han perjudicado',
+      titulo: 'Si tus datos fueron divulgados públicamente',
       pasos: [
         [
-          'Pide que los retiren',
-          'Guarda la dirección y una captura. Escribe a la web y al buscador para que los borren. Si no te hacen caso, [reclama ante la AEPD](https://sedeaepd.gob.es/).',
+          'Exige la baja y bloqueo del contenido',
+          `Intima formalmente a los sitios o plataformas donde se alojen los datos y presenta la denuncia ante la [AAIP](${reclamarAAIP}) para que ordene su remoción.`,
         ],
         [
-          'Puedes pedir una indemnización',
-          'El [artículo 82 del RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679) te da derecho a ella si la filtración te ha causado un daño. La AEPD puede multar, pero no te indemniza: hay que pedirla a la entidad o en los tribunales.',
+          'Acción de resarcimiento civil',
+          'Si la exposición indebida te ocasionó un perjuicio material o moral, el artículo 1716 y concordantes del Código Civil y Comercial y la Ley 25.326 te facultan a promover acciones judiciales de reparación de daños.',
         ],
       ],
     },
     innecesario: [
-      'No tienes que cambiar de médico ni de seguro por la filtración. Tus derechos son los mismos si te quedas o si te vas.',
+      'No es necesario desafiliarte de tu prepaga u obra social por el hecho en sí, pero sí exigirles las explicaciones formales sobre las medidas adoptadas.',
     ],
     fuentes: [
-      [
-        'EUR-Lex · Reglamento General de Protección de Datos (artículos 9, 34 y 82)',
-        'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679',
-      ],
-      ['AEPD · Sede electrónica', 'https://sedeaepd.gob.es/'],
+      ['InfoLEG · Ley 25.326 (artículos 2, 7 y 8 sobre datos sensibles de salud)', leyProteccionDatos],
+      ['AAIP · Reclamos por datos sensibles', reclamarAAIP],
     ],
   },
 }

@@ -1,49 +1,46 @@
 import { fecha } from './registro.ts'
 
-export const modeloAepd = 'https://www.aepd.es/documento/formulario-derecho-de-acceso.pdf'
-export const modeloSupresion = 'https://www.aepd.es/documento/formulario-derecho-de-supresion.pdf'
-export const asunto = 'Solicitud de acceso a mis datos personales'
-export const asuntoSupresion = 'Solicitud de supresión de mis datos personales'
+export const modeloAepd = 'https://www.argentina.gob.ar/aaip/datospersonales/reclama'
+export const modeloSupresion = 'https://www.argentina.gob.ar/aaip/datospersonales/reclama'
+export const asunto = 'Solicitud de acceso a mis datos personales (Ley 25.326)'
+export const asuntoSupresion = 'Solicitud de supresión de mis datos personales (Ley 25.326)'
 
 const saludo = (entidad?: string, aviso?: string) =>
   `A la persona responsable de protección de datos${entidad ? ' de ' + entidad : ''}:
 
 Me llamo [nombre y apellidos].${aviso ? ` Les escribo por la brecha de seguridad de la que se avisó el ${fecha(aviso)}.` : ''}`
 
-const firma = `Me pueden identificar por este correo. Si necesitan algo más, díganme qué dato. No adjunto mi DNI porque no es necesario para esta solicitud.
+const firma = `Me pueden identificar por este correo. Si necesitan algo más, díganme qué dato. No adjunto copia de mi DNI porque no es necesario para esta solicitud.
 
-Un saludo,
+Un saludo cordial,
 [nombre y apellidos]`
 
 /**
- * Solicitud del derecho de acceso, resumida del modelo de la AEPD, con la información que el artículo 34
- * del RGPD exige dar a los afectados por una brecha. Algunos programas de correo cortan los enlaces de más
- * de 2.000 caracteres: `pnpm test` avisa si se pasa.
+ * Solicitud del derecho de acceso según el artículo 14 de la Ley 25.326 (plazo legal: 10 días corridos).
  */
 export function solicitud(entidad?: string, aviso?: string) {
   return `${saludo(entidad, aviso)}
 
-Según el artículo 15 del RGPD, pido que me faciliten gratis y en el plazo de un mes:
+Según el artículo 14 de la Ley 25.326 de Protección de los Datos Personales, solicito que me faciliten gratis y en el plazo de 10 días corridos:
 
-1. Si alguna brecha ha afectado a mis datos y a cuáles.
-2. Una copia de los datos que tienen sobre mí.
-3. Para qué los usan y con quién los comparten, también fuera de la UE.
-4. Cuánto tiempo los van a guardar.
-5. De dónde salieron, si no los di yo.
-6. Si toman decisiones automáticas con ellos y cómo.
+1. Si alguna brecha de seguridad ha afectado a mis datos personales y a cuáles.
+2. Una copia de los datos personales que conservan sobre mí en sus registros.
+3. Para qué fines los utilizan y con qué terceros o entidades los comparten.
+4. Cuánto tiempo los van a conservar.
+5. De dónde fueron obtenidos, si no los brindé directamente.
 
-Si una brecha ha afectado a mis datos, pido también la información que recoge el artículo 34 del RGPD: qué ocurrió, qué consecuencias puede tener para mí y qué medidas han tomado o van a tomar para reducirlas.
+Si una brecha afectó a mis datos, solicito también conocer qué ocurrió con exactitud, qué riesgos implica y qué medidas de seguridad adoptaron para mitigarlos.
 
 ${firma}`
 }
 
-/** Solicitud del derecho de supresión, resumida del modelo de la AEPD, para quien ya no es cliente. */
+/** Solicitud del derecho de supresión según el artículo 16 de la Ley 25.326 (plazo legal: 5 días hábiles). */
 export function supresion(entidad?: string, aviso?: string) {
-  return `${saludo(entidad, aviso)} Ya no soy cliente ni tengo ninguna relación con ustedes.
+  return `${saludo(entidad, aviso)} Ya no soy cliente ni mantengo ninguna relación con ustedes.
 
-Según el artículo 17 del RGPD, pido que borren mis datos personales, porque ya no son necesarios para el fin con el que los recogieron, y que me confirmen el resultado en el plazo de un mes.
+Según el artículo 16 de la Ley 25.326 de Protección de los Datos Personales, solicito la supresión total de mis datos personales de sus archivos, por no ser necesarios para los fines que motivaron su recolección, y que me confirmen la supresión en el plazo de 5 días hábiles.
 
-Si la ley les obliga a guardar alguno, díganme cuál, por qué y hasta cuándo. Mientras tanto, deben bloquearlo, como exige el artículo 32 de la Ley Orgánica 3/2018. Si han comunicado mis datos a otras entidades, pido que les comuniquen la supresión y me digan cuáles son (artículo 19 del RGPD).
+Si una norma legal les obliga a conservar algún dato, solicito indiquen fundamento legal y plazo. Si comunicaron mis datos a terceros, solicito les notifiquen la presente supresión.
 
 ${firma}`
 }
