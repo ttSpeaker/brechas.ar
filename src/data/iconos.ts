@@ -8,10 +8,7 @@ export const icons = {
     'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
   pendiente:
     'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM9.4 9.6a2.7 2.7 0 1 1 3.9 2.4c-.9.4-1.3 1-1.3 1.8M12 16.8h.01',
-  ibex: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   publica: 'M3.5 9.5 12 4l8.5 5.5ZM3.5 20h17M6 9.5V17m4-7.5V17m4-7.5V17m4-7.5V17',
-  factura: 'M18.5 6.5a7.5 7.5 0 1 0 0 11M3.5 10.3h10m-10 3.4h10',
-  participada: 'M20.5 15A9 9 0 1 1 9 3.5M12.5 3a8.5 8.5 0 0 1 8.5 8.5h-8.5Z',
 } as const
 
 export type SvgIconName = keyof typeof icons
@@ -22,7 +19,7 @@ export type IconName = SvgIconName | CssIconName
 export const iconosCss = new Set<string>(['arrow', 'back', 'down', 'up', 'chart', 'chevron', 'close'])
 
 /** Iconos repetidos en las listas que se definen una sola vez en un sprite SVG. */
-export const iconosLista: SvgIconName[] = ['pendiente', 'ibex', 'publica', 'factura', 'participada']
+export const iconosLista: SvgIconName[] = ['pendiente', 'publica']
 
 export const trazosHuella: readonly { d: string; amarillo?: boolean }[] = [
   { d: 'M7 36v-3a29 29 0 0 1 11-22.7M24 6.6A29 29 0 0 1 65 33v5' },

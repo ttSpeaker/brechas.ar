@@ -2,6 +2,7 @@ import { defineMiddleware } from 'astro:middleware'
 import { waitUntil } from 'cloudflare:workers'
 import { version } from './data/almacen'
 import { ordenDe } from './data/filtros'
+import { origenTurnstile } from './data/turnstile'
 import serif from './fonts/RegistroSerif.woff2?url'
 import sans from './fonts/RegistroSans.woff2?url'
 
@@ -116,7 +117,11 @@ function entregar(
     // un nonce. Se permite donde se reciben mensajes; en el resto, el navegador no llega a pedirlo.
     if (pathname === '/avisar/') {
       const nonce = crypto.getRandomValues(new Uint8Array(16)).toBase64()
-      headers.set('Content-Security-Policy', csp.replace("script-src 'self'", `$& 'nonce-${nonce}'`))
+      headers.set(
+        'Content-Security-Policy',
+        csp.replace("script-src 'self'", `$& 'nonce-${nonce}' ${origenTurnstile}`) +
+          `; frame-src ${origenTurnstile}`,
+      )
       headers.set('Cache-Control', 'private, max-age=60')
       headers.delete('ETag')
     }

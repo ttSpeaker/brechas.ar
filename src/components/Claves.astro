@@ -1,63 +1,53 @@
 ---
-import { portadaAepd } from 'virtual:aepd-portada'
-import Externo from './Externo.astro'
-import { millones, numero, porcentaje } from '../data/aepd-formato'
+import { anuales, informe } from '../data/certar'
+import { numero, porcentaje } from '../data/formato'
 
-const {
-  mes,
-  mesSolo,
-  year,
-  previo,
-  recibidas,
-  anteriorMesSolo,
-  variacion,
-  totalPrevio,
-  totalActual,
-  formulario,
-  malintencionado,
-  personasUltimo,
-  url,
-} = portadaAepd
+const previo = anuales.at(-2)!
+const variacion = informe.total - previo.total
+const valor = (tabla: [string, number][], nombre: string) => tabla.find(([n]) => n === nombre)![1]
+const estado = valor(informe.sectores, 'Estado')
+const accesos = valor(informe.tipos, 'Acceso no autorizado a la información')
+const graves = valor(informe.severidad, 'Crítica') + valor(informe.severidad, 'Alta')
 ---
 
 <dl class="claves">
   <div>
     <dt>
-      <Externo href={url}>
-        notificaciones en {mes}<span class="sr">, informe en PDF</span>
-      </Externo>
+      incidentes registrados en {informe.anio}
       <small>
         <b>
-          {porcentaje(Math.abs(variacion), 1)} {variacion < 0 ? 'menos' : 'más'}
+          {porcentaje(Math.abs(variacion), previo.total)} {variacion < 0 ? 'menos' : 'más'}
         </b>{' '}
-        que en {anteriorMesSolo}
+        que en {previo.anio}
       </small>
     </dt>
-    <dd>{numero(recibidas)}</dd>
+    <dd>{numero(informe.total)}</dd>
   </div>
   <div>
     <dt>
-      notificaciones de enero a {mesSolo} de {year}
+      afectaron al Estado
       <small>
-        <b>{numero(totalPrevio)}</b> en todo {previo}
+        <b>{numero(estado)}</b> de {numero(informe.total)} incidentes
       </small>
     </dt>
-    <dd>{numero(totalActual)}</dd>
+    <dd>{porcentaje(estado, informe.total)}</dd>
   </div>
   <div>
     <dt>
-      tienen un origen malintencionado
+      accesos no autorizados a información
       <small>
-        <b>{numero(malintencionado)}</b> de {numero(formulario)} notificaciones
+        <b>{porcentaje(accesos, informe.total)}</b> del total
       </small>
     </dt>
-    <dd>{porcentaje(malintencionado, formulario)}</dd>
+    <dd>{numero(accesos)}</dd>
   </div>
   <div>
     <dt>
-      millones de personas informadas de una brecha
-      <small>cifra aproximada de {mes}</small>
+      tuvieron severidad alta o crítica
+      <small>
+        <b>{numero(graves)}</b> de {numero(informe.total)} incidentes
+      </small>
     </dt>
-    <dd>{millones(personasUltimo)}</dd>
+    <dd>{porcentaje(graves, informe.total)}</dd>
   </div>
 </dl>

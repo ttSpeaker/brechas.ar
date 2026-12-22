@@ -1,5 +1,6 @@
+import { sitio } from '../data/sitio'
 import type { APIRoute } from 'astro'
-import { env } from 'cloudflare:workers'
+import { entretener, esGuion, permitir } from '../data/abuso'
 import { ArgumentoInvalido, buscar, herramienta } from '../data/mcp'
 
 export const prerender = false
@@ -8,7 +9,7 @@ export const prerender = false
 // declara su versión en `_meta` y la repite en las cabeceras. En las anteriores se acuerda con `initialize`.
 const actual = '2026-07-28'
 const anteriores = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
-const servidor = { name: 'brechas-es', title: 'brechas.es', version: '1.0.0' }
+const servidor = { name: 'brechas-argentina', title: sitio.nombre, version: '1.0.0' }
 const capacidades = { tools: {} }
 const campo = (nombre: string) => 'io.modelcontextprotocol/' + nombre
 const completoActual = { resultType: 'complete', _meta: { [campo('serverInfo')]: servidor } }
@@ -51,9 +52,11 @@ async function llamar(params: any, request: Request, site: URL) {
   // Los errores se devuelven como resultado: el modelo lee el motivo y puede corregir la búsqueda.
   const error = (text: string) => ({ isError: true, content: [{ type: 'text', text }] })
   try {
-    const ip = request.headers.get('cf-connecting-ip') || 'local'
-    if (!(await env.LIMITE_MCP.limit({ key: ip })).success)
+    if (!(await permitir(request, 'mcp'))) {
+      // Consultar con curl es legítimo: solo se frena a quien ya ha pasado el límite.
+      if (esGuion(request)) await entretener()
       return error('Too many searches. Wait a minute and try again.')
+    }
     const datos = await buscar(argumentos, site)
     return { structuredContent: datos, content: [{ type: 'text', text: JSON.stringify(datos) }] }
   } catch (motivo) {

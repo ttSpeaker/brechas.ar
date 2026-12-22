@@ -4,6 +4,7 @@ import '../styles/articulo.css'
 import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
 import { autor } from '../data/autor'
+import { sitio } from '../data/sitio'
 ---
 
 <Layout
@@ -14,9 +15,9 @@ import { autor } from '../data/autor'
     <h1>Criterios y privacidad</h1>
     <h2 id="responsable">Quién está detrás</h2>
     <p>
-      brechas.es es una iniciativa ciudadana independiente creada por {autor.nombre}, midudev,
-      programador y divulgador. Sus perfiles están en
-      {' '}<Externo href={autor.linkedin}>LinkedIn</Externo> y <Externo href={autor.github}>GitHub</Externo>.
+      {sitio.nombre} es una iniciativa ciudadana independiente de {autor.nombre}, {autor.oficio}. Su
+      perfil está en <Externo href={autor.github}>GitHub</Externo>. El código parte de
+      {' '}<Externo href={sitio.origen}><span data-origen>brechas.es</span></Externo>, el registro español creado por midudev.
     </p>
     <p>
       Todos los gastos salen de su bolsillo. Ninguna entidad ha patrocinado la web ni ha colaborado en
@@ -24,7 +25,7 @@ import { autor } from '../data/autor'
     </p>
     <h2>Qué recoge el registro</h2>
     <p>
-      Recogemos una selección de incidentes que afectan a personas en España. El registro es parcial y se
+      Recogemos una selección de incidentes que afectan a personas en Argentina. El registro es parcial y se
       actualiza manualmente. Que una empresa no aparezca aquí no significa que nunca haya sufrido una
       brecha.
     </p>
@@ -36,18 +37,18 @@ import { autor } from '../data/autor'
     </p>
     <p>
       Contrastamos los avisos con comunicados, resoluciones y publicaciones periodísticas. La lista
-      resume datos afectados o potencialmente expuestos. Consulta cada ficha para conocer los matices.
+      resume datos afectados o potencialmente expuestos. Consultá cada ficha para conocer los matices.
       Solo mencionamos sanciones cuando hay una fuente que las documenta.
     </p>
     <p>
       Algunas entidades avisan por correo a sus clientes y no lo publican en su web. Si nos llega el texto
-      de ese aviso, también lo recogemos. En las fuentes lo verás como «Correo enviado a clientes», sin
+      de ese aviso, también lo recogemos. En las fuentes lo vas a ver como «Correo enviado a clientes», sin
       enlace, porque no publicamos el mensaje ni quién nos lo contó.
     </p>
     <h2 id="datos">Qué datos se expusieron</h2>
     <p>
       Cada ficha enlaza a las <a href="/guias/">guías</a> de los datos que pudieron quedar expuestos:
-      salud, documento de identidad, tarjeta, IBAN, contraseña y contacto. Nos basamos en lo que dice el
+      salud, documento de identidad, tarjeta, CBU, contraseña y contacto. Nos basamos en lo que dice el
       aviso o la autoridad. Si la entidad no lo ha aclarado, no lo suponemos.
     </p>
     <h2 id="plazos">Cómo contamos los días hasta el aviso</h2>
@@ -65,10 +66,10 @@ import { autor } from '../data/autor'
     </p>
     <h2 id="sanciones">Cómo contamos las sanciones</h2>
     <p>
-      Mostramos el importe que fijó la autoridad y, si lo conocemos, lo que se pagó tras las reducciones.
-      La suma usa el primero y solo incluye a las autoridades españolas. Los recursos pueden cambiar el
-      resultado después. Si encuentras una sentencia que lo haga, <a href="/avisar/">avísanos</a>. Las
-      resoluciones están enlazadas en <a href="/sanciones/">Sanciones</a>.
+      Mostramos el importe que fijó la autoridad, en pesos del momento de la resolución y sin actualizar
+      por inflación. Los recursos pueden cambiar el resultado después. Si encontrás una sentencia que lo
+      haga, <a href="/avisar/">avisanos</a>. Las resoluciones están enlazadas en{' '}
+      <a href="/sanciones/">Sanciones</a>.
     </p>
     <h2 id="riesgo">Cómo estimamos el riesgo</h2>
     <p>
@@ -99,8 +100,7 @@ import { autor } from '../data/autor'
     </p>
     <h2 id="etiquetas">Qué significan las etiquetas</h2>
     <p>
-      Indican si el registro habla de una gran empresa o del sector público, o si el caso sigue sin
-      aclararse. No cambian el riesgo estimado ni el orden de las listas. En las listas
+      Indican si la entidad es del sector público o si el caso sigue sin aclararse. No cambian el riesgo estimado ni el orden de las listas. En las listas
       mostramos solo el icono y en cada ficha, el texto.
     </p>
     <ul class="leyenda">
@@ -113,60 +113,35 @@ import { autor } from '../data/autor'
         afectadas.
       </li>
       <li>
-        <Icon name="ibex" />
-        <strong>IBEX 35.</strong> La empresa forma parte del índice de la bolsa española. Si delante
-        aparece otro nombre, como «IAG · IBEX 35», quien cotiza es la matriz. Usamos la composición de
-        diciembre de 2026, no la de la fecha de cada brecha.
-      </li>
-      <li>
-        <Icon name="factura" />
-        <strong>Factura +1.000 M€.</strong> La empresa ingresa más de 1.000 millones de euros al año. En
-        los bancos contamos los ingresos totales y en las aseguradoras, las primas. En las
-        multinacionales vale la cifra mundial.
-      </li>
-      <li>
         <Icon name="publica" />
         <strong>Organismo público.</strong> Administraciones y centros que dependen de ellas, como
-        ministerios, ayuntamientos, hospitales, universidades e institutos públicos.
+        ministerios, municipios, fuerzas de seguridad, hospitales, universidades e institutos públicos.
       </li>
       <li>
         <Icon name="publica" />
         <strong>Empresa pública.</strong> Sociedades con más de la mitad del capital en manos públicas,
-        como Renfe o RTVE.
-      </li>
-      <li>
-        <Icon name="participada" />
-        <strong>Participación pública.</strong> Una administración española tiene menos de la mitad del
-        capital de la empresa o de la matriz que la controla, como la SEPI en Telefónica. La ficha indica
-        cuál es y su porcentaje si lo conocemos. Cambia con las compras y ventas de acciones.
+        como Aerolíneas Argentinas o AySA.
       </li>
     </ul>
     <p>
-      Las cifras proceden de los resultados publicados por las empresas y de rankings como los de
-      {' '}<Externo href="https://ranking-empresas.eleconomista.es/">elEconomista</Externo> y
-      {' '}<Externo href="https://www.duns100000.com/distribucion_empresas_ibericas/top100Espana">Duns 100.000</Externo>.
-      Si no hemos encontrado un dato fiable, no ponemos la etiqueta.
-    </p>
-    <p>
-      No tratamos como sector público a los colegios profesionales, las mutuas de accidentes de
-      trabajo, los partidos, los sindicatos ni las federaciones deportivas.
+      No tratamos como sector público a los colegios profesionales, las obras sociales sindicales,
+      los partidos, los sindicatos ni las federaciones deportivas.
     </p>
     <h2 id="mis-empresas">Privacidad de «Mis empresas»</h2>
     <p>
       La lista de <a href="/mis-empresas/">Mis empresas</a> se guarda en el almacenamiento local de tu
       navegador, sin cookies. Para enseñarte los resultados, tu navegador descarga el registro entero y
-      lo filtra él mismo, así que no nos llega qué empresas has marcado. Por eso tampoco verás allí sus logos: pedirlos
-      uno a uno las delataría. Si abres una ficha o un
-      historial, el servidor recibe esa visita como cualquier otra. Puedes borrar la lista cuando
-      quieras. Quien use este mismo navegador también podrá verla.
+      lo filtra él mismo, así que no nos llega qué empresas marcaste. Por eso tampoco vas a ver ahí sus logos: pedirlos
+      uno a uno las delataría. Si abrís una ficha o un
+      historial, el servidor recibe esa visita como cualquier otra. Podés borrar la lista cuando quieras. Quien use este mismo navegador también podrá verla.
     </p>
     <p>
       El correo para preguntar a una empresa se abre en tu programa de correo. No pasa por nosotros.
     </p>
     <h2 id="privacidad">Privacidad de los avisos</h2>
     <p>
-      En las listas, el buscador filtra el registro en tu navegador. Si buscas desde la portada o abres
-      un enlace con una búsqueda, la consulta llega al servidor. Evita introducir datos personales. Las
+      En las listas, el buscador filtra el registro en tu navegador. Si buscás desde la portada o abrís
+      un enlace con una búsqueda, la consulta llega al servidor. Evitá escribir datos personales. Las
       búsquedas no se guardan en la caché compartida. Esta web no usa analítica de terceros.
     </p>
     <h3 id="cookies">Cookies</h3>
@@ -177,45 +152,39 @@ import { autor } from '../data/autor'
       Cloudflare también puede usarla en otras páginas.
     </p>
     <p>
+      Al enviar un aviso se carga además Turnstile, de Cloudflare, que verifica que no sos un programa.
+      Para ello analiza tu conexión y tu navegador, pero no recibe el texto del aviso. Si lo bloqueás o tu
+      navegador no lo admite, podés escribirnos por correo.
+    </p>
+    <p>
       El formulario cifra el texto en tu navegador. El buzón guarda el mensaje cifrado durante un máximo
       de 30 días. La clave para leerlo se conserva fuera del servidor. La aplicación no guarda tu IP
       junto al aviso. Cloudflare procesa la conexión para servir la web y limitar abusos.
     </p>
     <p>
       El correo electrónico puede revelar tu identidad a los proveedores. El texto y los detalles del
-      incidente también podrían identificarte. Evita compartir información personal, archivos o muestras
+      incidente también podrían identificarte. Evitá compartir información personal, archivos o muestras
       de datos filtrados.
     </p>
     <p>
       Usamos los avisos para investigar posibles brechas y corregir fichas. Ningún mensaje se publica
-      automáticamente. Puedes <a href="/avisar/">enviarnos una corrección</a> indicando la ficha y la
+      automáticamente. Podés <a href="/avisar/">enviarnos una corrección</a> indicando la ficha y la
       fuente: un enlace o el texto del aviso que recibiste, sin tus datos.
     </p>
-    <h2 id="correo">Si nos escribes por correo</h2>
+    <h2 id="correo">Si nos escribís por correo</h2>
     <p>
-      Al escribir a <a href="mailto:aviso@brechas.es">aviso@brechas.es</a> recibimos tu dirección y los
-      datos que incluyas en el mensaje. El responsable del tratamiento es {autor.nombre}. Los usamos solo
-      para comprobar el aviso y contestarte, por nuestro interés legítimo en verificar lo que publicamos.
+      Al escribir a <a href={'mailto:' + sitio.correo}>{sitio.correo}</a> recibimos tu dirección y los
+      datos que incluyas en el mensaje. El responsable del tratamiento es {autor.nombre}. Los usamos solo para comprobar el aviso y contestarte.
     </p>
     <p>
-      La primera revisión está automatizada: un sistema lee cada mensaje, mira si el caso ya está en el
-      registro y propone una respuesta. Solo contesta por su cuenta a los mensajes sencillos, y en ese
-      caso lo indicamos. El resto los revisa una persona. El sistema no publica ni modifica fichas. Si
-      prefieres que te conteste una persona, dilo en el mensaje.
+      Los mensajes los lee una persona. Cloudflare recibe y reenvía los correos, tiene su sede en Estados
+      Unidos y puede tratar allí los datos.
     </p>
     <p>
-      Cloudflare recibe y envía los correos y guarda tu dirección durante 30 días como máximo desde el
-      último mensaje. El texto se guarda en un repositorio privado de GitHub, sin los archivos adjuntos, y
-      Anthropic lo procesa para la revisión automatizada. Ni GitHub ni Anthropic reciben tu dirección,
-      salvo que la escribas en el mensaje. Borramos la conversación 7 días después de cerrar el caso.
-    </p>
-    <p>
-      Cloudflare, GitHub y Anthropic tienen su sede en Estados Unidos y pueden tratar allí los datos.
-    </p>
-    <p>
-      Puedes pedir el acceso, la rectificación o la supresión de tus datos, limitar su uso u oponerte a
-      él escribiendo a la misma dirección. También puedes reclamar ante la
-      {' '}<Externo href="https://www.aepd.es/">AEPD</Externo>.
+      Podés pedir el acceso, la rectificación o la supresión de tus datos escribiendo a la misma dirección, como
+      prevé la Ley 25.326. Si no te respondemos, podés denunciarlo ante la
+      {' '}<Externo href="https://www.argentina.gob.ar/aaip/datospersonales/derechos">Agencia de Acceso a la Información Pública (AAIP)</Externo>,
+      que es la autoridad de control.
     </p>
   </article>
 </Layout>

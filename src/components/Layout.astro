@@ -5,6 +5,8 @@ import Icon from './Icon.astro'
 import Huella from './Huella.astro'
 import Transiciones from './Transiciones.astro'
 import { autor } from '../data/autor'
+import { fuente } from '../data/certar'
+import { sitio } from '../data/sitio'
 import { iconosLista, icons } from '../data/iconos'
 import { fecha } from '../data/registro'
 import { conMarca } from '../data/textos'
@@ -37,21 +39,20 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.p
 const canonical = absolute(path)
 const image = absolute(home ? '/registro.png' : '/og' + (imagePath ?? path).slice(0, -1) + '.png')
 const imageAlt = home
-  ? 'brechas.es · Registro público de brechas de seguridad y exposición de datos personales en España'
+  ? sitio.nombre + ' · ' + sitio.lema
   : article
     ? article.company + ' · ' + article.headline
     : title
 const publisher = {
   '@type': 'Organization',
   '@id': absolute('/#organizacion'),
-  name: 'brechas.es',
+  name: sitio.nombre,
   url: absolute('/'),
   logo: absolute('/icon.svg'),
   founder: {
     '@type': 'Person',
     name: autor.nombre,
-    alternateName: 'midudev',
-    sameAs: [autor.linkedin, autor.github],
+    sameAs: [autor.github],
   },
 }
 const organization = article?.company ?? company
@@ -70,9 +71,9 @@ const nested =
 const site = {
   '@type': 'WebSite',
   '@id': absolute('/#website'),
-  name: 'brechas.es',
+  name: sitio.nombre,
   url: absolute('/'),
-  inLanguage: 'es-ES',
+  inLanguage: 'es-AR',
   publisher: { '@id': publisher['@id'] },
 }
 const page = {
@@ -80,7 +81,7 @@ const page = {
   name: title,
   description,
   url: canonical,
-  inLanguage: 'es-ES',
+  inLanguage: 'es-AR',
   isPartOf: { '@id': site['@id'] },
   publisher: { '@id': publisher['@id'] },
   ...(modified && { dateModified: modified }),
@@ -116,11 +117,11 @@ const page = {
       url: canonical,
       name: title,
       description,
-      inLanguage: 'es-ES',
+      inLanguage: 'es-AR',
       isAccessibleForFree: true,
       license: dataset.licencia,
-      creator: { '@type': 'Organization', name: 'Agencia Española de Protección de Datos' },
-      spatialCoverage: 'España',
+      creator: { '@type': 'Organization', name: fuente },
+      spatialCoverage: 'Argentina',
       temporalCoverage: dataset.periodo,
       isBasedOn: dataset.fuentes,
       distribution: dataset.archivos.map(([encodingFormat, url]) => ({
@@ -178,7 +179,7 @@ const pie: [string, [string, string][]][] = [
     ],
   ],
   [
-    'Para ti',
+    'Para vos',
     [
       ['Guías', '/guias/'],
       ['Mis empresas', '/mis-empresas/'],
@@ -190,13 +191,14 @@ const pie: [string, [string, string][]][] = [
     [
       ['Manifiesto', '/manifiesto/'],
       ['Criterios y privacidad', '/criterios/'],
+      ['Aviso legal', '/aviso-legal/'],
     ],
   ],
   [
-    'Colabora',
+    'Colaborá',
     [
       ['Avisar de una brecha', '/avisar/'],
-      ['Código fuente', 'https://github.com/midudev/brechas.es'],
+      ['Código fuente', sitio.repositorio],
     ],
   ],
 ]
@@ -223,14 +225,14 @@ const pie: [string, [string, string][]][] = [
       <>
         <link rel="canonical" href={canonical} />
         <meta name="robots" content="max-image-preview:large" />
-        <link rel="alternate" type="application/rss+xml" title="Últimas brechas · brechas.es" href={absolute('/rss.xml')} />
+        <link rel="alternate" type="application/rss+xml" title="Últimas brechas" href={absolute('/rss.xml')} />
         {dataset?.archivos.map(([type, url]) => (
           <link rel="alternate" type={type} href={absolute(url)} />
         ))}
         {article && modified && <meta property="article:modified_time" content={modified} />}
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content={site.name} />
-        <meta property="og:locale" content="es_ES" />
+        <meta property="og:locale" content="es_AR" />
         <meta property="og:type" content={article ? 'article' : 'website'} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -278,7 +280,7 @@ const pie: [string, [string, string][]][] = [
       ) : (
         <a href="/" class="brand">
           <Huella id="huella-g" width={30} height={32} />
-          brechas.es
+          {sitio.nombre}
         </a>
       )}
       <nav aria-label="Principal">
@@ -340,16 +342,16 @@ const pie: [string, [string, string][]][] = [
               viewBox="0 0 72 76"
               aria-hidden="true"
               fill="none"
-              stroke="#c9201f"
+              stroke="#4aa3df"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="3.6"
             >
               <use href="#huella-g" />
             </svg>
-            brechas.es
+            {sitio.nombre}
           </a>
-          <p>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en España</p>
+          <p>Registro público de brechas de seguridad y&nbsp;exposición de datos personales en Argentina</p>
         </div>
         <nav aria-label="Pie de página">
           {pie.map(([titulo, enlaces]) => (
@@ -374,7 +376,8 @@ const pie: [string, [string, string][]][] = [
           ))}
         </nav>
         <p class="credito">
-          Creado por <a href="/criterios/#responsable">midudev</a>, sin patrocinadores. Esta web no usa
+          Creado por <a href="/criterios/#responsable">{autor.nombre}</a>, sin patrocinadores, a partir de{' '}
+          <a href={sitio.origen}><span data-origen>brechas.es</span></a>, de midudev. Esta web no usa
           cookies, salvo <a href="/criterios/#cookies">la de seguridad del formulario de avisos</a>.
         </p>
       </div>

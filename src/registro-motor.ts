@@ -1,3 +1,4 @@
+import { sitio } from './data/sitio'
 import type { RegistroCliente } from 'virtual:registro-estatico'
 import {
   cabecera,
@@ -28,7 +29,8 @@ const reiteradas = campo<HTMLInputElement>('repite')
 
 const entidadesHtml: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => entidadesHtml[c])
-const conMarca = (titulo: string) => (titulo.length + 13 <= 65 ? titulo + ' · brechas.es' : titulo)
+const marca = ' · ' + sitio.nombre
+const conMarca = (titulo: string) => ((titulo + marca).length <= 65 ? titulo + marca : titulo)
 const iconoUse = (name: string, size: number) =>
   `<svg aria-hidden="true" width="${size}" height="${size}"><use href="#i-${name}"></use></svg>`
 const logoHtml = (id: string, i: number) =>
@@ -72,20 +74,17 @@ function cargarDatos(): Promise<DatosLocales | null> {
         if (!raw) return null
         const conteo = new Int32Array(raw.e.length)
         const ultima = new Array<string>(raw.e.length).fill('')
-        const clavesSector = raw.e.map((e) => claveSector(e[6]))
+        const clavesSector = raw.e.map((e) => claveSector(e[3]))
         const brechas: BrechaLocal[] = new Array(raw.b.length)
         for (let i = 0; i < raw.b.length; i++) {
           const [ei, fechaIso, riesgoIdx, resumen, extraNorm, revisar] = raw.b[i]
-          const [id, nombre, ibex35, gran_empresa, publica, participacion_publica] = raw.e[ei]
+          const [id, nombre, publica] = raw.e[ei]
           conteo[ei]++
           if (!ultima[ei]) ultima[ei] = fechaIso
           brechas[i] = {
             empresa: id,
             nombre,
-            ibex35,
-            gran_empresa,
             publica,
-            participacion_publica,
             fecha: fechaIso,
             riesgo: riesgos[riesgoIdx],
             riesgoIdx,
@@ -100,21 +99,18 @@ function cargarDatos(): Promise<DatosLocales | null> {
         const alfabetico = new Intl.Collator('es').compare
         for (let i = 0; i < raw.e.length; i++) {
           if (!conteo[i]) continue
-          const [id, nombre, ibex35, gran_empresa, publica, participacion_publica] = raw.e[i]
+          const [id, nombre, publica] = raw.e[i]
           if (conteo[i] > 1) repetidas.add(id)
           empresasOrdenadas.push({
             id,
             nombre,
-            ibex35,
-            gran_empresa,
             publica,
-            participacion_publica,
             brechas: conteo[i],
             ultima: ultima[i],
           })
         }
         empresasOrdenadas.sort((a, b) => alfabetico(a.nombre, b.nombre))
-        return { brechas, empresasOrdenadas, repetidas, sectores: [...new Set(raw.e.map((e) => e[6]))] }
+        return { brechas, empresasOrdenadas, repetidas, sectores: [...new Set(raw.e.map((e) => e[3]))] }
       })
       .catch(() => {
         promesaDatos = undefined
@@ -128,65 +124,26 @@ function cargarDatos(): Promise<DatosLocales | null> {
 void cargarDatos()
 
 function leyendaHtml(lista: (Distintivos & { revisar?: boolean })[]) {
-  let pendiente = false
-  let ibex = false
-  let publica = false
-  let factura = false
-  let participada = false
-  for (const e of lista) {
-    if (!pendiente && e.revisar) pendiente = true
-    if (!ibex && e.ibex35) ibex = true
-    if (!publica && e.publica) publica = true
-    if (!factura && e.gran_empresa) factura = true
-    if (!participada && e.participacion_publica) participada = true
-    if (pendiente && ibex && publica && factura && participada) break
-  }
   const items: [string, string][] = []
-  if (pendiente) items.push(['pendiente', 'Alcance por confirmar'])
-  if (ibex) items.push(['ibex', 'IBEX 35'])
-  if (publica) items.push(['publica', 'Sector público'])
-  if (factura) items.push(['factura', 'Factura +1.000 M€'])
-  if (participada) items.push(['participada', 'Participación pública'])
+  if (lista.some((e) => e.revisar)) items.push(['pendiente', 'Alcance por confirmar'])
+  if (lista.some((e) => e.publica)) items.push(['publica', 'Sector público'])
   if (!items.length) return ''
   return `<ul class="leyenda-lista" aria-hidden="true">${items
     .map(([clase, texto]) => `<li>${iconoUse(clase, 15)}${texto}</li>`)
     .join('')}</ul>`
 }
 
-function etiquetasIconosHtml(empresa: Distintivos & { nombre: string }, porConfirmar: boolean) {
-  const { nombre, ibex35, gran_empresa, publica, participacion_publica } = empresa
+function etiquetasIconosHtml({ publica }: Distintivos, porConfirmar: boolean) {
   const partes: string[] = []
   if (porConfirmar)
     partes.push(
       `<span class="icono pendiente" role="img" aria-label="Alcance por confirmar">${iconoUse('pendiente', 17)}</span>`,
     )
-  if (ibex35) {
-    if (ibex35 === nombre)
-      partes.push(
-        `<span class="icono ibex-propia" role="img" aria-label="IBEX 35">${iconoUse('ibex', 17)}</span>`,
-      )
-    else {
-      const d = esc(`Pertenece al grupo ${ibex35}, que forma parte del IBEX 35`)
-      partes.push(
-        `<span class="icono" role="img" aria-label="${d}" data-d="${d}">${iconoUse('ibex', 17)}</span>`,
-      )
-    }
-  }
   if (publica) {
     const fija = publica === 'empresa' ? 'publica-empresa' : 'publica-organismo'
     const label = publica === 'empresa' ? 'Empresa pública' : 'Organismo público'
     partes.push(
       `<span class="icono ${fija}" role="img" aria-label="${label}">${iconoUse('publica', 17)}</span>`,
-    )
-  }
-  if (gran_empresa)
-    partes.push(
-      `<span class="icono factura" role="img" aria-label="Factura +1.000 M€">${iconoUse('factura', 17)}</span>`,
-    )
-  if (participacion_publica) {
-    const d = esc('Participación pública: ' + participacion_publica)
-    partes.push(
-      `<span class="icono" role="img" aria-label="${d}" data-d="${d}">${iconoUse('participada', 17)}</span>`,
     )
   }
   return partes.length ? `<span class="etiquetas">${partes.join('')}</span>` : ''
@@ -242,7 +199,7 @@ function renderLocal(datos: DatosLocales, vista: Vista, filtros: Filtros) {
     (filtradas.length === 1 ? ' brecha en ' : ' brechas en ') +
     ids.size +
     (ids.size === 1 ? ' empresa' : ' empresas')
-  const descripcion = `${titulo}: ${total} en España, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
+  const descripcion = `${titulo}: ${total} en Argentina, con ${porEmpresa ? 'el número de casos y la fecha del último aviso de cada una' : 'los datos afectados, la fecha del aviso y las fuentes de cada caso'}.`
   const noindex = !!filtros.q || !filtradas.length
   const url = ruta(vista, filtros)
   const path = url.split('?')[0]
@@ -305,6 +262,27 @@ function aplicarSeo(descripcion: string, noindex: boolean, canonical: string) {
 let peticionId = 0
 let actual = location.pathname + location.search
 
+// En la portada, la búsqueda sustituye las últimas brechas. Se guardan para reponerlas al borrarla.
+const guardarPortada = () => {
+  const guardados = ['vistas', 'resultados'].map((id) => {
+    const el = document.getElementById(id)!
+    return [el, [...el.childNodes]] as const
+  })
+  const titulo = document.title
+  const url = actual
+  return {
+    url,
+    reponer() {
+      for (const [el, nodos] of guardados) el.replaceChildren(...nodos)
+      document.getElementById('total')!.textContent = ''
+      document.title = titulo
+      document.querySelector<HTMLElement>('.todas')!.hidden = false
+      actual = url
+    },
+  }
+}
+const portada = location.pathname === '/' ? guardarPortada() : undefined
+
 export async function actualizar(
   escribiendo = false,
   historial = false,
@@ -312,9 +290,15 @@ export async function actualizar(
 ) {
   const vista = objetivo?.vista ?? vistaActual()
   const filtros = objetivo?.filtros ?? filtrosFormulario()
-  const url = historial ? location.pathname + location.search : ruta(vista, filtros)
+  let url = historial ? location.pathname + location.search : ruta(vista, filtros)
+  if (portada && url === ruta('brechas')) url = portada.url
   const turno = ++peticionId
   if (!historial && url === actual) return
+  if (url === portada?.url) {
+    portada.reponer()
+    history.replaceState(null, '', url)
+    return
+  }
 
   const datos = await cargarDatos()
   if (turno !== peticionId) return
@@ -336,14 +320,26 @@ export async function actualizar(
     filtrosFinal,
   )
   const cambiar = () => {
-    document.getElementById('titulo')!.textContent = titulo
+    const h1 = document.getElementById('titulo')
+    if (h1) h1.textContent = titulo
     document.getElementById('vistas')!.innerHTML = vistasHtml
     document.getElementById('resultados')!.innerHTML = resultadosHtml
   }
-  const fundido = !escribiendo && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Con el cajón de filtros abierto no hay fundido: la cabecera, con nombre propio en la transición,
+  // se pintaría un instante por encima del cajón.
+  const fundido =
+    !escribiendo &&
+    !panel.classList.contains('abierto') &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
   if (fundido && document.startViewTransition)
     await document.startViewTransition(cambiar).updateCallbackDone
   else cambiar()
+  if (portada) {
+    document.querySelector<HTMLElement>('.todas')!.hidden = true
+    // La lista cambia de alto y debajo hay más secciones: si ya se había bajado, vuelve a su principio.
+    const registro = document.getElementById('registro')!
+    if (registro.getBoundingClientRect().top < 0) registro.scrollIntoView()
+  }
   document.getElementById('total')!.textContent = total
   document.title = conMarca(titulo)
   if (!escribiendo) aplicarSeo(descripcion, noindex, canonical)
@@ -352,7 +348,9 @@ export async function actualizar(
   filtrar.classList.toggle('active', filtrosSelect.some((f) => f.value) || reiteradas.checked)
   if (actual !== url) {
     actual = url
-    if (!historial) history[escribiendo ? 'replaceState' : 'pushState'](null, '', actual)
+    // La primera búsqueda desde la portada deja una entrada para poder volver a ella.
+    const sustituir = escribiendo && location.pathname !== '/'
+    if (!historial) history[sustituir ? 'replaceState' : 'pushState'](null, '', actual)
   }
 }
 
@@ -368,6 +366,12 @@ export function navegarEnlace(href: string) {
 
 export function alVolver() {
   if (actual === location.pathname + location.search) return
+  if (portada && location.pathname === '/') {
+    peticionId++
+    buscar.value = ''
+    portada.reponer()
+    return
+  }
   const partes = location.pathname.split('/').filter(Boolean)
   const vista = partes[0] as Vista
   const estado = leer(partes.slice(1).join('/'), new URLSearchParams(location.search))

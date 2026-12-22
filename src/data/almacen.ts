@@ -25,7 +25,7 @@ export interface Detalle {
 
 export interface Indice {
   version: string
-  /** De la más reciente a la más antigua (mismo día por empresa). */
+  /** De la más reciente a la más antigua (mismo día: primero la última añadida). */
   brechas: Entrada[]
   entidades: Map<string, Entidad>
   porSlug: Map<string, Entrada>
@@ -46,15 +46,7 @@ export interface Detalles {
   porSlug: Map<string, Detalle>
 }
 
-type FilaEntidad = [
-  id: string,
-  nombre: string,
-  sector: string,
-  ibex35: string | null,
-  gran_empresa: number,
-  publica: 'empresa' | 'organismo' | null,
-  participacion_publica: string | null,
-]
+type FilaEntidad = [id: string, nombre: string, sector: string, publica: 'empresa' | 'organismo' | null]
 type FilaIndice = [
   empresa: string,
   fecha: string,
@@ -92,9 +84,8 @@ const alfabetico = new Intl.Collator('es').compare
 const ultimaMigracion =
   "SELECT id || ' ' || applied_at version FROM d1_migrations ORDER BY id DESC LIMIT 1"
 const sqlBrechas =
-  'SELECT empresa, fecha, riesgo, resumen, titulo, hechos, datos, respuesta, consejo, revision, revisar FROM brechas'
-const sqlEmpresas =
-  'SELECT id, nombre, sector, ibex35, gran_empresa, publica, participacion_publica FROM empresas'
+  'SELECT rowid, empresa, fecha, riesgo, resumen, titulo, hechos, datos, respuesta, consejo, revision, revisar FROM brechas'
+const sqlEmpresas = 'SELECT id, nombre, sector, publica FROM empresas'
 const sqlFuentes = 'SELECT empresa, fecha, orden, titulo, url FROM fuentes'
 
 // La versión puede leerse de la réplica más cercana. Solo tiene efecto si se activan las réplicas de lectura en D1.
@@ -198,7 +189,7 @@ export async function version() {
   return comprobacion!.version
 }
 
-type FilaBrechaDB = Omit<Brecha, keyof Distintivos | 'nombre' | 'fuentes'>
+type FilaBrechaDB = Omit<Brecha, keyof Distintivos | 'nombre' | 'fuentes'> & { rowid: number }
 interface FilaFuenteDB {
   empresa: string
   fecha: string
@@ -222,17 +213,8 @@ function cargarDesdeDB() {
       ])
       const v = (migracion.results[0] as { version: string }).version
       const brechasRaw = brechasRes.results as FilaBrechaDB[]
-      brechasRaw.sort((a, b) =>
-        a.fecha < b.fecha
-          ? 1
-          : a.fecha > b.fecha
-            ? -1
-            : a.empresa < b.empresa
-              ? -1
-              : a.empresa > b.empresa
-                ? 1
-                : 0,
-      )
+      // rowid crece con cada alta: el mismo día, primero la última añadida.
+      brechasRaw.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : b.rowid - a.rowid))
       const fuentesPorCaso = Map.groupBy(fuentesRes.results as FilaFuenteDB[], (f) => slug(f))
       const fuentesOrdenadas: FilaFuente[] = []
       for (const [id, lista] of fuentesPorCaso) {
@@ -241,15 +223,7 @@ function cargarDesdeDB() {
       }
       const indice: CopiaIndice = {
         v,
-        e: (entidadesRes.results as Entidad[]).map((e) => [
-          e.id,
-          e.nombre,
-          e.sector,
-          e.ibex35,
-          e.gran_empresa,
-          e.publica,
-          e.participacion_publica,
-        ]),
+        e: (entidadesRes.results as Entidad[]).map((e) => [e.id, e.nombre, e.sector, e.publica]),
         b: brechasRaw.map((b) => [
           b.empresa,
           b.fecha,
@@ -279,8 +253,7 @@ function cargarDesdeDB() {
 
 function construirIndice(copia: CopiaIndice): Indice {
   const entidades = new Map<string, Entidad>()
-  for (const [id, nombre, sector, ibex35, gran_empresa, publica, participacion_publica] of copia.e)
-    entidades.set(id, { id, nombre, sector, ibex35, gran_empresa, publica, participacion_publica })
+  for (const [id, nombre, sector, publica] of copia.e) entidades.set(id, { id, nombre, sector, publica })
 
   const brechas: Entrada[] = new Array(copia.b.length)
   const porSlug = new Map<string, Entrada>()
@@ -294,10 +267,7 @@ function construirIndice(copia: CopiaIndice): Indice {
     const entrada: Entrada = {
       empresa,
       nombre: entidad.nombre,
-      ibex35: entidad.ibex35,
-      gran_empresa: entidad.gran_empresa,
       publica: entidad.publica,
-      participacion_publica: entidad.participacion_publica,
       fecha,
       riesgo,
       resumen,
@@ -369,14 +339,11 @@ function construirIndice(copia: CopiaIndice): Indice {
       if (!cacheEmpresas) {
         cacheEmpresas = []
         for (const [id, casos] of porEmpresa) {
-          const { nombre, ibex35, gran_empresa, publica, participacion_publica } = entidades.get(id)!
+          const { nombre, publica } = entidades.get(id)!
           cacheEmpresas.push({
             id,
             nombre,
-            ibex35,
-            gran_empresa,
             publica,
-            participacion_publica,
             brechas: casos.length,
             ultima: casos[0].fecha,
           })

@@ -19,6 +19,22 @@
     22% 27%
   );
 }
+/* La barra de pestañas, búsqueda y filtros acompaña al listado al desplazarse. */
+#buscador {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: white;
+}
+.cajon-cabecera,
+.cajon-listo,
+.cajon-velo,
+.chips-grupo {
+  display: none;
+}
+.cajon-pie {
+  display: contents;
+}
 .toolbar,
 .tools,
 .search,
@@ -139,24 +155,6 @@
 }
 .search:focus-within kbd {
   visibility: hidden;
-}
-.search kbd.intro {
-  display: none;
-  width: 54px;
-  padding: 0;
-  font-size: 12px;
-  white-space: nowrap;
-}
-/* Con teclado táctil basta la tecla de buscar que muestra el propio teclado. */
-@media (hover: hover) and (pointer: fine) {
-  .search:focus-within:has(input:not(:placeholder-shown)) kbd.intro {
-    display: grid;
-    visibility: visible;
-  }
-  /* Deja sitio a la tecla para que el texto no se mueva al escribir. */
-  .search:focus-within:has(kbd.intro) input:not(:placeholder-shown) {
-    width: 154px;
-  }
 }
 #borrar::after {
   position: absolute;
@@ -537,6 +535,298 @@ input[type='checkbox'] {
   }
 }
 @media (max-width: 760px) {
+  /* Los filtros se abren en una hoja modal desde abajo en lugar de empujar la lista. */
+  html:has(#filtros.abierto) {
+    overflow: hidden;
+  }
+  #filtros,
+  #filtros[hidden] {
+    position: fixed;
+    /* Hoja que sube desde abajo, como en iOS, a la altura de su contenido. */
+    inset: auto 0 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 48px);
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: #f6f6f5;
+    opacity: 1;
+    /* Se desplaza el contenido, para que la cabecera quede fija. */
+    overflow: visible;
+    translate: 0 100%;
+    visibility: hidden;
+    transition:
+      translate 0.36s var(--ease-out),
+      visibility 0s 0.36s;
+  }
+  #filtros.abierto {
+    translate: 0;
+    visibility: visible;
+    box-shadow: 0 -8px 40px #19191b1f;
+    transition: translate 0.36s var(--ease-out);
+  }
+  /* Mientras se arrastra hacia abajo, la hoja sigue al dedo sin transición. */
+  #filtros.arrastrando {
+    transition: none;
+  }
+  /* Velo sobre la página: pulsarlo cierra el cajón. */
+  .cajon-velo {
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    display: block;
+    background: #19191b4d;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s var(--ease-out),
+      visibility 0s 0.3s;
+  }
+  #filtros.abierto + .cajon-velo {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .cajon-cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 10px 0 0 4px;
+    border-radius: 22px 22px 0 0;
+    background: #f6f6f5;
+    touch-action: none;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  /* Asa para arrastrar la hoja hacia abajo. */
+  .cajon-cabecera::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: #c9c8c5;
+  }
+  #cerrar-filtros {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-right: -6px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    transition: background 0.15s;
+  }
+  #cerrar-filtros:active {
+    background: #e9e9e7;
+  }
+  #filtros .campos {
+    flex: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 0;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Encabezados de sección en versalitas, como en las barras laterales de las aplicaciones. */
+  .chips-titulo,
+  #filtros .opcion::before {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 560;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .chips-titulo {
+    padding: 0 4px;
+  }
+  /* Los desplegables se sustituyen por filas de fichas deslizables en horizontal. */
+  #filtros .selects {
+    display: none;
+  }
+  .chips-grupo {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  /* Control segmentado, como en iOS: una pista gris y la opción elegida en blanco. Si no caben,
+     las opciones se deslizan dentro de la pista. */
+  .chips {
+    display: flex;
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px;
+    border-radius: 12px;
+    background: #e8e7e5;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
+  }
+  .chip:hover {
+    color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
+    background: white;
+    color: var(--ink);
+    box-shadow:
+      0 1px 3px #19191b1f,
+      0 0 0 0.5px #19191b0d;
+  }
+  .chip:focus-visible {
+    outline-offset: -2px;
+  }
+  /* Con el script, la opción elegida la marca una pieza que se desliza entre opciones. */
+  .chips {
+    position: relative;
+    isolation: isolate;
+  }
+  .chips.marcada::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: var(--x);
+    z-index: -1;
+    width: var(--w);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--tinta, white) 13%, white);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--tinta, transparent) 70%, transparent),
+      0 1px 3px #19191b1f,
+      0 0 0 0.5px #19191b0d;
+  }
+  .chips.animada::before {
+    transition:
+      left 0.32s var(--ease-out),
+      width 0.32s var(--ease-out),
+      background 0.32s var(--ease-out),
+      box-shadow 0.32s var(--ease-out);
+  }
+  .chips.marcada .chip[aria-pressed='true'] {
+    background: transparent;
+    box-shadow: none;
+  }
+  /* La casilla, como un interruptor en su propia tarjeta. */
+  #filtros .opcion {
+    position: relative;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #filtros .opcion::before {
+    content: 'Opciones';
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 4px;
+  }
+  #filtros .opcion input {
+    order: 1;
+    appearance: none;
+    flex-shrink: 0;
+    width: 36px;
+    height: 22px;
+    margin: 0;
+    border-radius: 11px;
+    background: #d9d8d6;
+    cursor: pointer;
+    transition: background 0.2s var(--ease-out);
+  }
+  #filtros .opcion input::after {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 2px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 3px #19191b33;
+    transition: translate 0.2s var(--ease-out);
+  }
+  #filtros .opcion input:checked {
+    background: var(--ink);
+  }
+  #filtros .opcion input:checked::after {
+    translate: 14px 0;
+  }
+  #filtros .opcion input:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  .cajon-pie {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px -16px 0;
+    padding: 14px 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  #filtros .reset {
+    margin-left: 0;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  #filtros .reset:active {
+    background: #e9e9e7;
+  }
+  .cajon-listo {
+    display: block;
+    flex: 1;
+    height: 46px;
+    border-radius: 11px;
+    background: var(--ink);
+    color: white;
+    font: 600 15px var(--sans);
+  }
+  .cajon-listo:hover {
+    color: white;
+  }
   .toolbar {
     flex-direction: column-reverse;
     align-items: stretch;

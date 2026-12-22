@@ -31,73 +31,10 @@
   min-width: 0;
   container-type: inline-size;
 }
-.grafica > :is(.barras, .columnas) {
+.grafica > .barras {
   margin-top: 20px;
 }
-.columnas {
-  position: relative;
-  cursor: crosshair;
-  touch-action: pan-y;
-}
-.columnas > svg {
-  display: block;
-}
-.cifras text {
-  font: 12px var(--sans);
-  letter-spacing: -0.01em;
-  fill: var(--muted);
-}
-.cifras .marca {
-  stroke: var(--line);
-}
-.cifras .base {
-  stroke: #a5a29e;
-}
-.cifras .columnas rect {
-  fill: var(--contexto);
-  rx: 2px;
-  transition: fill 0.1s;
-}
-.cifras .columnas rect.activa {
-  fill: #6f6b68;
-}
-.cifras .columnas rect.actual {
-  fill: var(--dato);
-}
-.cifras .columnas rect.actual.activa {
-  fill: #8a1a13;
-}
-.cifras .year {
-  font-size: 13px;
-  font-weight: 600;
-  fill: var(--ink);
-}
-.cifras .pico {
-  font-size: 15px;
-  font-weight: 650;
-  fill: var(--ink);
-}
-.columnas output {
-  position: absolute;
-  top: -22px;
-  left: 0;
-  padding: 7px 11px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: white;
-  font-size: 13px;
-  line-height: 1.4;
-  white-space: nowrap;
-  pointer-events: none;
-  will-change: transform;
-}
-.columnas output > * {
-  display: block;
-}
-.columnas output span {
-  color: #cfcdcb;
-}
-.columnas + .aclaracion {
+.barras + .aclaracion {
   margin-top: 16px;
 }
 .barras {

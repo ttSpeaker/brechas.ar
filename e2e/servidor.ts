@@ -3,13 +3,14 @@ import { afterAll } from 'bun:test'
 import { existsSync } from 'node:fs'
 import { assets, raiz } from './navegador'
 
-if (!existsSync(assets)) throw new Error('No hay compilación: ejecuta antes pnpm build')
+if (!existsSync(assets)) throw new Error('No hay compilación: ejecuta antes bun run build')
 const libre = Bun.serve({ port: 0, fetch: () => new Response() })
 const puerto = String(libre.port)
 libre.stop(true)
 const servidor = Bun.spawn(
   ['node', 'node_modules/astro/bin/astro.mjs', 'preview', '--ignore-lock', '--port', puerto],
-  { cwd: raiz, stdout: 'ignore' },
+  // En local se usa la clave de prueba de Turnstile; sin esta variable, cada arranque avisa de que falta.
+  { cwd: raiz, stdout: 'ignore', env: { ...process.env, TURNSTILE: 'local' } },
 )
 afterAll(() => servidor.kill())
 

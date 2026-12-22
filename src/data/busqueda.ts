@@ -11,5 +11,5 @@ export function normalizar(s: string) {
 /** Las palabras de la búsqueda, normalizadas. */
 export const palabras = (q?: string) => (q ? normalizar(q).split(/\s+/).filter(Boolean) : [])
 
-/** El texto, ya normalizado, tiene todas las palabras, en cualquier orden: «dni iberdrola» e «iberdrola dni». */
+/** El texto, ya normalizado, tiene todas las palabras, en cualquier orden: «correo despegar» y «despegar correo». */
 export const contiene = (texto: string, buscadas: string[]) => buscadas.every((p) => texto.includes(p))

@@ -25,7 +25,7 @@
   display: block;
   margin: auto;
 }
-/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el amarillo. */
+/* La huella se dibuja una vez al llegar a la portada: primero el celeste exterior, luego el amarillo. */
 .intro .huella path:nth-child(2) {
   animation-delay: 0.07s;
 }

@@ -45,20 +45,11 @@
   .icono.pendiente:hover::after {
     content: 'Alcance por confirmar: aún no se ha aclarado si hubo datos personales afectados o cuáles';
   }
-  .icono.ibex-propia:hover::after {
-    content: 'Forma parte del IBEX 35';
-  }
   .icono.publica-empresa:hover::after {
     content: 'Empresa pública: más de la mitad de su capital es público';
   }
   .icono.publica-organismo:hover::after {
     content: 'Organismo público: forma parte de una administración pública o depende de ella';
-  }
-  .icono.factura:hover::after {
-    content: 'Factura más de 1.000 millones de euros al año';
-  }
-  .icono[data-d]:hover::after {
-    content: attr(data-d);
   }
 }
 @keyframes aparecer {

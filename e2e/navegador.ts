@@ -6,8 +6,11 @@ import type { Window } from 'happy-dom'
 export const raiz = join(import.meta.dir, '..')
 export const assets = join(raiz, '.cloudflare/output/v1/workers/default/assets')
 
-/** Todos los archivos comparten la ventana: abre una página por archivo y deja todo como estaba. */
-export async function abrir(ruta: string) {
+/**
+ * Todos los archivos comparten la ventana: abre una página por archivo y deja todo como estaba.
+ * `retocar` cambia el código de los scripts, por ejemplo para pedir un archivo que ya no existe.
+ */
+export async function abrir(ruta: string, retocar?: (codigo: string) => string) {
   const { happyDOM } = window as unknown as Window
   const url = new URL(ruta, process.env.E2E_URL)
   const html = await (await fetch(url)).text()
@@ -17,8 +20,21 @@ export async function abrir(ruta: string) {
   document.open()
   document.write(html)
   document.close()
-  for (const script of document.querySelectorAll('script[type="module"][src]'))
-    await import(join(assets, script.getAttribute('src')!))
+  for (const script of document.querySelectorAll('script[type="module"][src]')) {
+    const archivo = join(assets, script.getAttribute('src')!)
+    if (!retocar) {
+      await import(archivo)
+      continue
+    }
+    // Junto al original, para que sus import relativos lleguen a los mismos archivos.
+    const copia = archivo.replace(/\.js$/, '.retocado.js')
+    await Bun.write(copia, retocar(await Bun.file(archivo).text()))
+    try {
+      await import(copia)
+    } finally {
+      await Bun.file(copia).delete()
+    }
+  }
 }
 
 /** La misma página servida por el Worker, sin ejecutar sus scripts. */

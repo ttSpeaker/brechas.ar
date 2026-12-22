@@ -9,42 +9,5 @@ interface Medio {
   alto: number
 }
 
-/** Noticias sobre brechas.es que enlaza la portada. */
-export const medios: Medio[] = [
-  {
-    id: 'xataka',
-    nombre: 'Xataka',
-    titular:
-      'España vive una oleada de ciberataques, así que un dev ha hecho un registro público para seguirlos todos',
-    url: 'https://www.xataka.com/seguridad/espana-vive-oleada-ciberataques-asi-que-dev-ha-hecho-registro-publico-para-seguirlos-todos',
-    ancho: 121,
-    alto: 45,
-  },
-  {
-    id: 'larazon',
-    nombre: 'La Razón',
-    titular:
-      'Así es la web española que recopila todas las empresas que han perdido datos por fallos de seguridad',
-    url: 'https://www.larazon.es/economia/asi-es-la-web-espanola-que-recopila-todas-las-empresas-que-han-perdido-datos-por-fallos-de-seguridad_202612176b242264ca3ee244ee06b260.html',
-    ancho: 150,
-    alto: 28,
-  },
-  {
-    id: 'eleconomista',
-    nombre: 'elEconomista.es',
-    titular:
-      'Cómo saber qué ciberataques han ocurrido en España y comprobar si han filtrado tu DNI o datos bancarios',
-    url: 'https://www.eleconomista.es/tecnologia/noticias/14037936/12/26/como-saber-que-ciberataques-han-ocurrido-en-espana-y-comprobar-si-han-filtrado-tu-dni-o-datos-bancarios.html',
-    ancho: 184,
-    alto: 21,
-  },
-  {
-    id: 'microsiervos',
-    nombre: 'Microsiervos',
-    titular:
-      'Brechas.es, un inventario de empresas que han perdido nuestros datos por ahí por fallos de seguridad y filtraciones',
-    url: 'https://www.microsiervos.com/archivo/seguridad/brechas-es-inventario-empresas-datos-perdidos.html',
-    ancho: 159,
-    alto: 21,
-  },
-]
+/** Noticias sobre el registro que enlaza la portada. */
+export const medios: Medio[] = []

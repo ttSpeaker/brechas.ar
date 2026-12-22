@@ -1,4 +1,5 @@
 ---
+import { sitio } from '../data/sitio'
 import Layout from '../components/Layout.astro'
 import '../styles/articulo.css'
 import '../styles/avisar.css'
@@ -11,13 +12,13 @@ export const prerender = false
 
 <Layout
   title="Avisar de una brecha"
-  description="Comunica una posible filtración sin dejar tu nombre ni tu correo. No envíes datos personales ni archivos."
+  description="Comunicá una posible filtración sin dejar tu nombre ni tu correo. No envíes datos personales ni archivos."
 >
   <article>
     <h1>Avisar de una brecha</h1>
     <p>
-      ¿Conoces un incidente que aún no se ha hecho público? Cuéntanos qué empresa está implicada, cuándo
-      ocurrió y cómo podemos contrastarlo. También puedes corregir una ficha.
+      ¿Conocés un incidente que todavía no se hizo público? Contanos qué empresa está implicada, cuándo
+      ocurrió y cómo podemos contrastarlo. También podés corregir una ficha.
     </p>
     <h2>Sin dar tu nombre ni tu correo</h2>
     <p>
@@ -40,7 +41,7 @@ export const prerender = false
               height="52"
               viewBox="0 0 72 76"
               fill="none"
-              stroke="#c9201f"
+              stroke="#4aa3df"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="3.6"
@@ -56,13 +57,14 @@ export const prerender = false
           maxlength={maximo}
           rows="5"
           spellcheck="false"
-          placeholder="Escribe aquí lo que ha ocurrido…"
+          placeholder="Escribí acá lo que pasó…"
           aria-describedby="ayuda estado"
         ></textarea>
+        <div id="comprobacion"></div>
         <div class="acciones">
           <small id="ayuda">
             <span class="cuenta">
-              <span id="usados">0</span> / {maximo.toLocaleString('es-ES', { useGrouping: 'always' })}
+              <span id="usados">0</span> / {maximo.toLocaleString('es-AR', { useGrouping: 'always' })}
             </span>
             <span id="minimo">Mínimo {minimo} caracteres</span>
           </small>
@@ -133,25 +135,23 @@ export const prerender = false
         </div>
       </section>
       <div id="sin-script">
-        El formulario necesita JavaScript para cifrar tu aviso. Si el contador no responde, comprueba que
-        esté habilitado y recarga la página.
+        El formulario necesita JavaScript para cifrar tu aviso. Si el contador no responde, revisá que esté habilitado y recargá la página.
       </div>
       <div role="status" id="estado"></div>
     </form>
     <p class="note">
       El buzón conserva el aviso cifrado durante 30 días. No podemos responderte por esta vía. Ningún
-      canal garantiza anonimato absoluto. <a href="/criterios/#privacidad">Más sobre privacidad</a>
+      canal garantiza anonimato absoluto. Al enviarlo, Turnstile, de Cloudflare, verifica que no sos un programa. <a href="/criterios/#privacidad">Más sobre privacidad</a>
     </p>
     <h2>Por correo electrónico</h2>
     <p id="correo">
-      Escribe a <a href="mailto:aviso@brechas.es">aviso@brechas.es</a> si quieres que podamos
+            Escribí a <a href={'mailto:' + sitio.correo}>{sitio.correo}</a> si querés que podamos
       responderte. El correo revela tu dirección a <a href="/criterios/#responsable">quien gestiona la
-      web</a> y puede incluir otros datos que te identifiquen. La primera revisión está automatizada
-      y los mensajes más sencillos reciben una respuesta automática.
+      web</a> y puede incluir otros datos que te identifiquen.
       <a href="/criterios/#correo">Cómo tratamos esos datos</a>
     </p>
     <p id="pendiente" hidden>
-      El buzón de correo todavía no está verificado. Mientras tanto, utiliza el formulario.
+      El buzón de correo todavía no está verificado. Mientras tanto, usá el formulario.
     </p>
   </article>
   <script src="../aviso.ts"></script>

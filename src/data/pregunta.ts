@@ -1,49 +1,48 @@
 import { fecha } from './registro.ts'
 
-export const modeloAepd = 'https://www.aepd.es/documento/formulario-derecho-de-acceso.pdf'
-export const modeloSupresion = 'https://www.aepd.es/documento/formulario-derecho-de-supresion.pdf'
+export const derechosAaip = 'https://www.argentina.gob.ar/aaip/datospersonales/derechos'
+export const denunciaAaip =
+  'https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales'
 export const asunto = 'Solicitud de acceso a mis datos personales'
 export const asuntoSupresion = 'Solicitud de supresión de mis datos personales'
 
 const saludo = (entidad?: string, aviso?: string) =>
   `A la persona responsable de protección de datos${entidad ? ' de ' + entidad : ''}:
 
-Me llamo [nombre y apellidos].${aviso ? ` Les escribo por la brecha de seguridad de la que se avisó el ${fecha(aviso)}.` : ''}`
+Me llamo [nombre y apellido].${aviso ? ` Les escribo por la brecha de seguridad de la que se avisó el ${fecha(aviso)}.` : ''}`
 
-const firma = `Me pueden identificar por este correo. Si necesitan algo más, díganme qué dato. No adjunto mi DNI porque no es necesario para esta solicitud.
+const firma = `Si necesitan algo más para verificar mi identidad, díganme qué dato y por qué medio seguro enviarlo.
 
-Un saludo,
-[nombre y apellidos]`
+Saludos,
+[nombre y apellido]`
 
 /**
- * Solicitud del derecho de acceso, resumida del modelo de la AEPD, con la información que el artículo 34
- * del RGPD exige dar a los afectados por una brecha. Algunos programas de correo cortan los enlaces de más
- * de 2.000 caracteres: `pnpm test` avisa si se pasa.
+ * Solicitud del derecho de acceso (artículos 14 y 15 de la Ley 25.326). La ley no obliga a avisarles a los
+ * afectados por una brecha: por eso el detalle del incidente se pide aparte. Algunos programas de correo
+ * cortan los enlaces de más de 2.000 caracteres: `bun run verificar` avisa si se pasa.
  */
 export function solicitud(entidad?: string, aviso?: string) {
   return `${saludo(entidad, aviso)}
 
-Según el artículo 15 del RGPD, pido que me faciliten gratis y en el plazo de un mes:
+Según el artículo 14 de la Ley 25.326, pido que me informen gratis y dentro de los 10 días corridos:
 
-1. Si alguna brecha ha afectado a mis datos y a cuáles.
-2. Una copia de los datos que tienen sobre mí.
-3. Para qué los usan y con quién los comparten, también fuera de la UE.
-4. Cuánto tiempo los van a guardar.
-5. De dónde salieron, si no los di yo.
-6. Si toman decisiones automáticas con ellos y cómo.
+1. Todos los datos que tienen sobre mí.
+2. De dónde los obtuvieron.
+3. Para qué los usan.
+4. A quiénes se los cedieron.
 
-Si una brecha ha afectado a mis datos, pido también la información que recoge el artículo 34 del RGPD: qué ocurrió, qué consecuencias puede tener para mí y qué medidas han tomado o van a tomar para reducirlas.
+Pido también que me digan si una brecha afectó mis datos, cuáles, qué ocurrió y qué medidas tomaron.
 
 ${firma}`
 }
 
-/** Solicitud del derecho de supresión, resumida del modelo de la AEPD, para quien ya no es cliente. */
+/** Solicitud del derecho de supresión (artículo 16 de la Ley 25.326), para quien ya no es cliente. */
 export function supresion(entidad?: string, aviso?: string) {
   return `${saludo(entidad, aviso)} Ya no soy cliente ni tengo ninguna relación con ustedes.
 
-Según el artículo 17 del RGPD, pido que borren mis datos personales, porque ya no son necesarios para el fin con el que los recogieron, y que me confirmen el resultado en el plazo de un mes.
+Según el artículo 16 de la Ley 25.326, pido que supriman mis datos personales dentro de los 5 días hábiles y que me confirmen el resultado.
 
-Si la ley les obliga a guardar alguno, díganme cuál, por qué y hasta cuándo. Mientras tanto, deben bloquearlo, como exige el artículo 32 de la Ley Orgánica 3/2018. Si han comunicado mis datos a otras entidades, pido que les comuniquen la supresión y me digan cuáles son (artículo 19 del RGPD).
+Si una ley les obliga a conservar alguno, díganme cuál, por qué y hasta cuándo. Si cedieron mis datos, pido que le notifiquen la supresión a quien los recibió.
 
 ${firma}`
 }

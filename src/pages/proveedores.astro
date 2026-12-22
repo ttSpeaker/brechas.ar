@@ -18,11 +18,12 @@ const grupos = todos.filter((o) => o.casos.length > 1)
 const sueltos = todos.filter((o) => o.casos.length === 1)
 const identificados = todos.reduce((suma, o) => suma + o.casos.length, 0)
 const anonimos = brechas.filter((b) => b.proveedor_anonimo)
+const documentados = identificados + anonimos.length
 ---
 
 <Layout
   title="Proveedores atacados: un fallo, muchas empresas"
-  description={`Ataques a un proveedor que expusieron datos de los clientes de otras empresas. ${todos.length} orígenes identificados y ${anonimos.length} casos en los que no se ha dicho cuál fue.`}
+  description={!documentados ? 'Ataques a un proveedor que exponen datos de los clientes de otras empresas. Todavía no documentamos ningún caso en Argentina.' : `Ataques a un proveedor que expusieron datos de los clientes de otras empresas. ${todos.length} orígenes identificados y ${anonimos.length} casos en los que no se ha dicho cuál fue.`}
 >
   <div class="cifras registros">
     <a class="back" href="/">
@@ -32,9 +33,15 @@ const anonimos = brechas.filter((b) => b.proveedor_anonimo)
     <h1>Proveedores atacados</h1>
     <p class="entradilla">
       Muchas brechas no empiezan en la empresa a la que diste tus datos, sino en otra que trabaja para
-      ella. Aquí agrupamos las que tienen el mismo origen.
+      ella. Acá agrupamos las que tienen el mismo origen.
     </p>
-    <dl class="claves tres">
+    {!documentados && (
+      <p>
+        Todavía no documentamos ningún caso en Argentina. Si conocés uno con una fuente pública,{' '}
+        <a href="/avisar/">contanos</a>.
+      </p>
+    )}
+    {documentados > 0 && <dl class="claves tres">
       <div>
         <dt>
           casos con un proveedor sin nombrar
@@ -56,9 +63,9 @@ const anonimos = brechas.filter((b) => b.proveedor_anonimo)
         </dt>
         <dd>{grupos.length}</dd>
       </div>
-    </dl>
+    </dl>}
 
-    <section aria-labelledby="grupos">
+    {grupos.length > 0 && <section aria-labelledby="grupos">
       <h2 id="grupos">Un ataque, varias entidades</h2>
       {grupos.map((o) => (
         <div class="grupo" id={o.id}>
@@ -73,9 +80,9 @@ const anonimos = brechas.filter((b) => b.proveedor_anonimo)
           </ol>
         </div>
       ))}
-    </section>
+    </section>}
 
-    <section aria-labelledby="identificados">
+    {sueltos.length > 0 && <section aria-labelledby="identificados">
       <h2 id="identificados">Otros orígenes identificados</h2>
       <p class="aclaracion">
         Algunos de estos ataques alcanzaron a más entidades que no han avisado o que no hemos podido
@@ -91,12 +98,12 @@ const anonimos = brechas.filter((b) => b.proveedor_anonimo)
           </Fila>
         ))}
       </ol>
-    </section>
+    </section>}
 
-    <section aria-labelledby="sin-nombrar">
+    {anonimos.length > 0 && <section aria-labelledby="sin-nombrar">
       <h2 id="sin-nombrar">No dijeron qué proveedor fue</h2>
       <p class="aclaracion">
-        Atribuyeron la brecha a un proveedor y no lo nombraron. Sin ese dato no puedes saber si otras
+        Atribuyeron la brecha a un proveedor y no lo nombraron. Sin ese dato no podés saber si otras
         empresas que tienen tus datos trabajan con él.
       </p>
       <ol class="filas">
@@ -106,11 +113,11 @@ const anonimos = brechas.filter((b) => b.proveedor_anonimo)
           </Fila>
         ))}
       </ol>
-    </section>
+    </section>}
     <p class="note">
       Que una empresa comparta proveedor con otra no significa que su brecha tenga el mismo origen. Solo
-      agrupamos casos cuando una fuente los relaciona. ¿Sabes qué proveedor falta?{' '}
-      <a href="/avisar/">Cuéntanoslo</a>.
+      agrupamos casos cuando una fuente los relaciona. ¿Sabés qué proveedor falta?{' '}
+      <a href="/avisar/">Contanos</a>.
     </p>
   </div>
 </Layout>

@@ -4,6 +4,7 @@ import '../styles/articulo.css'
 import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
 import { autor } from '../data/autor'
+import { sitio } from '../data/sitio'
 const puntos = [
   [
     'Información inmediata',
@@ -52,7 +53,7 @@ const puntos = [
         viewBox="0 0 72 76"
         aria-hidden="true"
         fill="none"
-        stroke="#c9201f"
+        stroke="#4aa3df"
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="3.6"
@@ -63,8 +64,8 @@ const puntos = [
     </div>
     <p>Tenemos que hablar. Necesitamos un cambio urgente en este país.</p>
     <p>
-      Otra semana, otro correo. Esta vez puede ser de Renfe, Redsys, Sanitas, LaLiga, Naturgy o Endesa.
-      Nos escriben para decirnos que nuestros datos han podido quedar expuestos.
+      Otra semana, otro correo. Esta vez puede ser de un banco, una prepaga, una tienda o un organismo
+      público. Nos escriben para decirnos que nuestros datos han podido quedar expuestos.
     </p>
     <p>
       Y no cualquier dato. En ocasiones es el DNI. En otras, hasta el número de la tarjeta, el código de
@@ -94,12 +95,12 @@ const puntos = [
     </p>
     <div class="firma">
       <p>
-        Soy Miguel Ángel Durán, midudev, programador y divulgador. He creado brechas.es porque estoy
-        cansado de recibir estos correos. Lo pago todo yo y el código es abierto: cualquiera puede
-        revisarlo o corregirlo.
+        Soy {autor.nombre}, {autor.oficio}. Mantengo {sitio.nombre}, basado en{' '}
+        <Externo href={sitio.origen}><span data-origen>brechas.es</span></Externo>, porque quiero que en
+        Argentina también se pueda saber quién expuso nuestros datos. El código es abierto: cualquiera
+        puede revisarlo o corregirlo.
       </p>
       <p class="enlaces">
-        <Externo href={autor.linkedin}>LinkedIn</Externo>
         <Externo href={autor.github}>GitHub</Externo>
         <a href="/criterios/#responsable">Cómo se financia</a>
       </p>

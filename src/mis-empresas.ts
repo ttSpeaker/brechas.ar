@@ -153,7 +153,7 @@ function buscar() {
         : `No tenemos ninguna brecha de «${texto}». Puede que no conste o que nos falte.`
     }
   } else if (encontradas.length > maximo)
-    aviso = `Mostramos ${maximo} de ${encontradas.length}. Escribe más para acotar.`
+    aviso = `Mostramos ${maximo} de ${encontradas.length}. Escribí más para acotar.`
   resultados.replaceChildren(
     ...lista.map(({ id, nombre }) => {
       const boton = crear('button', { type: 'button' }, nombre)
@@ -165,7 +165,7 @@ function buscar() {
   estado.textContent = aviso
 }
 
-const sinGuardar = 'Tu navegador no permite guardar la lista. Revisa si estás en modo privado.'
+const sinGuardar = 'Tu navegador no permite guardar la lista. Fijate si estás en modo privado.'
 
 function anadir(id: string) {
   const ids = leerMias()
@@ -221,5 +221,5 @@ async function cargar() {
 
 $('mias').hidden = false
 cargar().catch(() => {
-  estado.textContent = 'No hemos podido cargar el registro. Recarga la página para intentarlo otra vez.'
+  estado.textContent = 'No pudimos cargar el registro. Recargá la página para intentarlo otra vez.'
 })

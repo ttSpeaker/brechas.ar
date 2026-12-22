@@ -1,0 +1,79 @@
+---
+import Layout from '../components/Layout.astro'
+import '../styles/articulo.css'
+import Externo from '../components/Externo.astro'
+import { autor } from '../data/autor'
+import { sitio } from '../data/sitio'
+---
+
+<Layout
+  title="Aviso legal"
+  description={`Quién es el titular de ${sitio.nombre}, cómo contactarlo, qué valor tiene la información del registro y cómo pedir una corrección.`}
+>
+  <article>
+    <h1>Aviso legal</h1>
+    <h2 id="titular">Quién es el titular</h2>
+    <div class="titular">
+      <ul>
+        <li><strong>Titular:</strong> {autor.nombre}</li>
+        <li><strong>Residencia:</strong> {autor.residencia}</li>
+        <li><strong>Correo:</strong> <a href={'mailto:' + sitio.correo}>{sitio.correo}</a></li>
+        <li>
+          <strong>Perfil:</strong> <Externo href={autor.github}>GitHub</Externo>
+        </li>
+      </ul>
+    </div>
+    <p>
+      {sitio.nombre} es un proyecto personal, gratuito e independiente. No tiene publicidad ni patrocinadores
+      y no pertenece a ninguna empresa ni administración, tampoco a la AAIP.
+    </p>
+    <h2 id="informacion">Qué valor tiene la información</h2>
+    <p>
+      El registro es informativo. Resume comunicados, resoluciones, noticias y avisos enviados a los
+      afectados, con las fuentes en cada ficha. No es un registro oficial ni ofrece asesoramiento
+      jurídico.
+    </p>
+    <p>
+      Que una entidad aparezca aquí no significa que haya incumplido la ley. El riesgo es una estimación
+      propia, explicada en los <a href="/criterios/#riesgo">criterios</a>. Contrastamos lo que publicamos,
+      pero puede haber errores, omisiones o datos que hayan cambiado. Antes de tomar una decisión
+      importante, consultá la fuente original.
+    </p>
+    <h2 id="correcciones">Cómo pedir una corrección</h2>
+    <p>
+      Si representás a una entidad o viste un error, escribí a
+      {' '}<a href={'mailto:' + sitio.correo}>{sitio.correo}</a> o usá el
+      {' '}<a href="/avisar/">formulario</a>. Indicá la ficha, qué debe cambiar y una fuente que permita
+      comprobarlo. Por el formulario no podemos responderte.
+    </p>
+    <h2 id="propiedad">Código, textos y marcas</h2>
+    <p>
+      El código es abierto y se distribuye con
+      {' '}<Externo href={sitio.repositorio + '/blob/main/LICENSE'}>licencia MIT</Externo>. Parte de
+      {' '}<Externo href={sitio.origen}><span data-origen>brechas.es</span></Externo>, de Miguel Ángel Durán (midudev).
+      Podés citar las fichas con libertad. No es obligatorio, pero se agradece que enlaces a la página y aclares que la fuente es {sitio.nombre}.
+    </p>
+    <p>
+      Los nombres y logotipos de las entidades pertenecen a sus titulares. Los usamos solo para
+      identificarlas, sin que exista relación con ellas ni respaldo por su parte. Algunos iconos tienen
+      {' '}<Externo href={sitio.repositorio + '/blob/main/public/logos/LICENSE.md'}>su propia licencia</Externo>.
+    </p>
+    <h2 id="enlaces">Enlaces a otras webs</h2>
+    <p>
+      Enlazamos a páginas externas para que puedas verificar la información. No controlamos su contenido,
+      sus cambios ni su política de privacidad. Si un enlace falla o lleva a un sitio inadecuado, avisanos.
+    </p>
+    <h2 id="datos">Privacidad y cookies</h2>
+    <p>
+      Explicamos qué datos tratamos, durante cuánto tiempo y cómo ejercer tus derechos en
+      {' '}<a href="/criterios/#privacidad">Privacidad de los avisos</a> y
+      {' '}<a href="/criterios/#correo">Si nos escribís por correo</a>. También podés consultar el
+      {' '}<a href="/criterios/#cookies">uso de cookies</a>.
+    </p>
+    <h2 id="ley">Ley aplicable</h2>
+    <p>
+      Esta web se rige por la legislación argentina. Cualquier conflicto se resolverá en los tribunales que
+      correspondan según la ley.
+    </p>
+  </article>
+</Layout>

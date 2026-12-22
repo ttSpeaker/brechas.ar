@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro'
 import { clave, claveSector, ruta, type Filtros, type Vista } from '../data/filtros'
+import type { IconName } from '../data/iconos'
 import { riesgos } from '../data/registro'
 
 interface Props {
@@ -10,15 +11,55 @@ interface Props {
   brechas: number
   empresas: number
   filtros?: Filtros
-  /** Actualiza la lista sin recargar la página. */
-  vivo?: boolean
 }
-const { vista, anios, sectores, brechas, empresas, filtros = {}, vivo } = Astro.props
+const { vista, anios, sectores, brechas, empresas, filtros = {} } = Astro.props
 const { anio, riesgo, sector, reiteradas, q, orden } = filtros
 const activos = !!(anio || riesgo || sector || reiteradas)
+
+interface Grupo {
+  /** id del desplegable, que también enlaza su fila de fichas. */
+  id: string
+  name: string
+  titulo: string
+  icono: IconName
+  todos: string
+  elegido: string
+  opciones: { valor: string; texto: string; nivel?: number }[]
+}
+// Cada filtro se pinta dos veces: como desplegable (escritorio) y como fila de fichas (móvil).
+const grupos: Grupo[] = [
+  {
+    id: 'year',
+    name: 'anio',
+    titulo: 'Año',
+    icono: 'calendar',
+    todos: 'Todos los años',
+    elegido: anio ?? '',
+    opciones: anios.map((a) => ({ valor: a, texto: a })),
+  },
+  {
+    id: 'risk',
+    name: 'riesgo',
+    titulo: 'Riesgo',
+    icono: 'risk',
+    todos: 'Todos los riesgos',
+    elegido: riesgo ? clave(riesgo) : '',
+    opciones: riesgos.map((r, i) => ({ valor: clave(r), texto: r, nivel: i })),
+  },
+  {
+    id: 'sector',
+    name: 'sector',
+    titulo: 'Sector',
+    icono: 'sector',
+    todos: 'Todos los sectores',
+    elegido: sector ?? '',
+    opciones: sectores.map((s) => ({ valor: claveSector(s), texto: s })),
+  },
+]
+const nivel = (o: Grupo['opciones'][number]) => o.nivel !== undefined && 'level' + o.nivel
 ---
 
-<form id="buscador" action={ruta(vista)} data-vivo={vivo}>
+<form id="buscador" action={ruta(vista)}>
   {orden && <input type="hidden" name="orden" value={orden} />}
   <div class="toolbar">
     <nav id="vistas" aria-label="Vista del registro">
@@ -60,18 +101,10 @@ const activos = !!(anio || riesgo || sector || reiteradas)
           maxlength="100"
           placeholder="Buscar empresa o dato…"
           aria-keyshortcuts="/"
-          aria-describedby={vivo ? undefined : 'intro'}
           enterkeyhint="search"
           autocomplete="off"
         />
         <kbd aria-hidden="true">/</kbd>
-        {/* En la portada la lista no cambia al escribir: la búsqueda empieza al pulsar Intro. */}
-        {!vivo && (
-          <kbd class="intro" id="intro">
-            <span class="sr">Pulsa Intro para buscar</span>
-            <span aria-hidden="true">Intro ↵</span>
-          </kbd>
-        )}
         <button type="button" id="borrar" aria-label="Borrar búsqueda">
           <Icon name="close" />
         </button>
@@ -89,51 +122,67 @@ const activos = !!(anio || riesgo || sector || reiteradas)
     </div>
   </div>
   <div id="filtros" hidden={!activos}>
+    {/* En el móvil el panel es una hoja que sube desde abajo: esta cabecera solo se ve ahí. */}
+    <div class="cajon-cabecera">
+      <strong id="filtros-titulo">Filtros</strong>
+      <button type="button" id="cerrar-filtros" aria-label="Cerrar filtros">
+        <Icon name="close" />
+      </button>
+    </div>
     <div class="campos">
       <div class="selects">
-        <label>
-          <Icon name="calendar" />
-          <select id="year" name="anio" aria-label="Año">
-            <option value="">Todos los años</option>
-            {anios.map((a) => (
-              <option selected={a === anio}>{a}</option>
-            ))}
-          </select>
-          <Icon name="chevron" size={16} />
-        </label>
-        <label>
-          <Icon name="risk" />
-          <select id="risk" name="riesgo" aria-label="Riesgo">
-            <option value="">Todos los riesgos</option>
-            {riesgos.map((r, i) => (
-              <option class={'level' + i} value={clave(r)} selected={r === riesgo}>
-                <span class="nivel" aria-hidden="true" />
-                {r}
-              </option>
-            ))}
-          </select>
-          <Icon name="chevron" size={16} />
-        </label>
-        <label>
-          <Icon name="sector" />
-          <select id="sector" name="sector" aria-label="Sector">
-            <option value="">Todos los sectores</option>
-            {sectores.map((s) => (
-              <option value={claveSector(s)} selected={claveSector(s) === sector}>
-                {s}
-              </option>
-            ))}
-          </select>
-          <Icon name="chevron" size={16} />
-        </label>
+        {grupos.map((g) => (
+          <label>
+            <Icon name={g.icono} />
+            <select id={g.id} name={g.name} aria-label={g.titulo}>
+              <option value="">{g.todos}</option>
+              {g.opciones.map((o) => (
+                <option class={nivel(o) || undefined} value={o.valor} selected={o.valor === g.elegido}>
+                  {nivel(o) && <span class="nivel" aria-hidden="true" />}
+                  {o.texto}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron" size={16} />
+          </label>
+        ))}
       </div>
-      <label>
+      {/* En el móvil, los desplegables se eligen con fichas en filas deslizables. Cada ficha cambia el
+          desplegable oculto, que es el que se envía, así que las URL y la búsqueda no cambian. */}
+      {grupos.map((g) => (
+        <div class="chips-grupo" role="group" aria-label={g.titulo}>
+          <span class="chips-titulo" aria-hidden="true">
+            {g.titulo}
+          </span>
+          <div class="chips" data-campo={g.id}>
+            <button type="button" class="chip" data-valor="" aria-pressed={g.elegido ? 'false' : 'true'}>
+              Todos
+            </button>
+            {g.opciones.map((o) => (
+              <button
+                type="button"
+                class:list={['chip', nivel(o)]}
+                data-valor={o.valor}
+                aria-pressed={o.valor === g.elegido ? 'true' : 'false'}
+              >
+                {nivel(o) && <span class={'nivel ' + nivel(o)} aria-hidden="true" />}
+                {o.texto}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <label class="opcion">
         <input id="repite" name="reiteradas" type="checkbox" value="1" checked={reiteradas} /> Con más de
         una brecha
       </label>
-      <button type="button" class="reset" id="limpiar">
-        Limpiar filtros
-      </button>
+      <div class="cajon-pie">
+        <button type="button" class="reset" id="limpiar">
+          Limpiar filtros
+        </button>
+        <button type="button" class="cajon-listo" id="listo-filtros">Ver resultados</button>
+      </div>
     </div>
   </div>
+  <div class="cajon-velo" id="velo-filtros"></div>
 </form>

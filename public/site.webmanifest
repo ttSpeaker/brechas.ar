@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "brechas.es · Registro público de brechas de seguridad y exposición de datos personales en España",
-  "short_name": "brechas.es",
-  "lang": "es-ES",
+  "name": "Brechas Argentina · Registro público de brechas de seguridad y exposición de datos personales en Argentina",
+  "short_name": "Brechas Argentina",
+  "lang": "es-AR",
   "start_url": "/",
   "scope": "/",
   "display": "minimal-ui",

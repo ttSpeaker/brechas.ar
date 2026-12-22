@@ -22,7 +22,7 @@ const sugeridas = empresas
 
 <Layout
   title="Mis empresas: qué datos tuyos pueden circular"
-  description="Marca las empresas de las que eres cliente y mira sus brechas, qué datos se expusieron y qué hacer. La lista se guarda solo en tu dispositivo."
+  description="Marcá las empresas de las que sos cliente y mirá sus brechas, qué datos se expusieron y qué hacer. La lista se guarda solo en tu dispositivo."
 >
   <div class="cifras registros">
     <a class="back" href="/">
@@ -31,8 +31,8 @@ const sugeridas = empresas
     </a>
     <h1>Mis empresas</h1>
     <p class="entradilla">
-      Marca las empresas de las que eres o has sido cliente. Verás sus brechas, qué datos se expusieron y
-      qué puedes hacer.
+      Marcá las empresas de las que sos o fuiste cliente. Vas a ver sus brechas, qué datos se expusieron y
+      qué podés hacer.
     </p>
     <p class="local">
       <Icon name="risk" />
@@ -43,17 +43,17 @@ const sugeridas = empresas
     </p>
     <noscript>
       <p class="aviso">
-        Esta página necesita JavaScript, porque tu lista no sale del navegador. También puedes buscar cada
+        Esta página necesita JavaScript, porque tu lista no sale del navegador. También podés buscar cada
         empresa en <a href="/empresas/">el registro</a>.
       </p>
     </noscript>
     <div id="mias" hidden>
       <form id="anadir" role="search">
-        <label for="empresa">Añade una empresa</label>
+        <label for="empresa">Agregá una empresa</label>
         <input
           id="empresa"
           type="search"
-          placeholder="Escribe su nombre"
+          placeholder="Escribí su nombre"
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
@@ -64,7 +64,7 @@ const sugeridas = empresas
         <p id="estado" class="aclaracion" role="status"></p>
       </form>
       <section id="sugeridas" aria-labelledby="sugeridas-titulo" hidden>
-        <h2 id="sugeridas-titulo">Empieza por aquí</h2>
+        <h2 id="sugeridas-titulo">Empezá por acá</h2>
         <p class="aclaracion">Son las empresas con más brechas en el registro.</p>
         <ul class="elegir">
           {sugeridas.map(({ id, nombre }) => (
@@ -96,10 +96,9 @@ const sugeridas = empresas
           <ol id="casos" class="filas"></ol>
         </section>
         <section aria-labelledby="preguntales">
-          <h2 id="preguntales">Pregúntales qué tienen de ti</h2>
+          <h2 id="preguntales">Preguntales qué tienen de vos</h2>
           <p class="aclaracion">
-            Tienes derecho a saber qué datos tuyos guardan y si una brecha te ha afectado. En cada enlace
-            encontrarás un correo ya escrito.
+            Tenés derecho a saber qué datos tuyos guardan. En cada enlace vas a encontrar un correo ya escrito.
           </p>
           <ul id="preguntas" class="elegir"></ul>
         </section>
@@ -107,7 +106,7 @@ const sugeridas = empresas
     </div>
     <p class="note">
       El registro es parcial. Que una empresa no aparezca, o aparezca sin un dato, no significa que nunca
-      lo haya perdido. Si falta una brecha, <a href="/avisar/">avísanos</a>.
+      lo haya perdido. Si falta una brecha, <a href="/avisar/">avisanos</a>.
     </p>
   </div>
   <script src="../mis-empresas.ts"></script>

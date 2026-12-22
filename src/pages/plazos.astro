@@ -7,7 +7,7 @@ import Barras from '../components/Barras.astro'
 import Externo from '../components/Externo.astro'
 import Fila from '../components/Fila.astro'
 import Icon from '../components/Icon.astro'
-import { decimal } from '../data/aepd-formato'
+import { decimal } from '../data/formato'
 import { diasHastaAviso, enDias, mediana } from '../data/plazos'
 import { fecha } from '../data/registro'
 
@@ -57,7 +57,7 @@ const medianas = [mediana(incidente.map((c) => c.n)), mediana(deteccion.map((c) 
 
 <Layout
   title="Cuánto tardan las empresas en avisar de una brecha"
-  description={`La mitad de las entidades tardó ${decimal(medianas[0])} días o más en avisar desde el incidente. Comparamos las fechas de ${total} brechas documentadas en España.`}
+  description={`La mitad de las entidades tardó ${decimal(medianas[0])} días o más en avisar desde el incidente. Comparamos las fechas de ${total} brechas documentadas en Argentina.`}
 >
   <div class="cifras registros">
     <a class="back" href="/">
@@ -116,11 +116,10 @@ const medianas = [mediana(incidente.map((c) => c.n)), mediana(deteccion.map((c) 
           semanas después o necesitar tiempo para saber a quién afecta.
         </li>
         <li>
-          <strong>Qué dice la ley.</strong> Tiene 72 horas para avisar a la autoridad desde que conoce la
-          brecha. A las personas debe avisarlas «sin dilación indebida», y solo si hay un alto riesgo para
-          ellas. Son los{' '}
-          <Externo href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679">
-            artículos 33 y 34 del RGPD
+          <strong>Qué dice la ley.</strong> La Ley 25.326 obliga a proteger los datos y a guardar secreto, pero no fija
+          un plazo para avisar de una brecha ni a la autoridad ni a las personas. Son los{' '}
+          <Externo href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm">
+            artículos 9 y 10
           </Externo>.
         </li>
         <li>

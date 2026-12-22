@@ -96,16 +96,16 @@ const ajeno = esProveedorAjeno(origen, b.empresa, nombre)
     {b.sancion && (
       <p>
         <a href="/sanciones/">
-          {b.sancion.tipo === 'multa' ? 'Compara la multa con las demás del registro' : 'Ver otras resoluciones del registro'}
+          {b.sancion.tipo === 'multa' ? 'Compará la multa con las demás del registro' : 'Ver otras resoluciones del registro'}
         </a>
         .
       </p>
     )}
-    <h2>Qué puedes hacer</h2>
+    <h2>Qué podés hacer</h2>
     <p>{b.consejo}</p>
     {b.expuestos.length > 0 && (
       <>
-        <p>Sigue los pasos según el dato que se haya filtrado:</p>
+        <p>Seguí los pasos según el dato que se haya filtrado:</p>
         <ul class="guias-ficha">
           {b.expuestos.map((d) => (
             <li>
@@ -116,8 +116,8 @@ const ajeno = esProveedorAjeno(origen, b.empresa, nombre)
       </>
     )}
     <p>
-      Si necesitas ayuda, puedes llamar al <a href="tel:017">017</a>, la{' '}
-      <Externo href="https://www.incibe.es/linea-de-ayuda-en-ciberseguridad">línea gratuita de INCIBE</Externo>.
+      Si necesitás denunciar, consultá{' '}
+      <Externo href="https://www.argentina.gob.ar/justicia/convosenlaweb/denuncia">qué organismos reciben denuncias por ciberdelitos</Externo>.
     </p>
     <Pregunta {nombre} privacidad={b.privacidad} aviso={b.revisar ? undefined : b.aviso} />
     <h2>Fuentes</h2>

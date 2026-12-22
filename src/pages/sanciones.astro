@@ -6,151 +6,123 @@ import '../styles/registros.css'
 import Externo from '../components/Externo.astro'
 import Fila from '../components/Fila.astro'
 import Icon from '../components/Icon.astro'
-import { numero } from '../data/aepd-formato'
+import { numero } from '../data/formato'
 import { fecha } from '../data/registro'
 
 export const prerender = true
 
-const autoridades: Record<string, string> = {
-  AEPD: 'Agencia Española de Protección de Datos',
-  APDCAT: 'Autoridad Catalana de Protección de Datos',
-  CTPDA: 'Consejo de Transparencia y Protección de Datos de Andalucía',
-  AVPD: 'Autoridad Vasca de Protección de Datos',
-  DPC: 'Comisión de Protección de Datos de Irlanda',
-}
-const oficial = /(^|\.)(aepd\.es|apdcat\.cat|ctpdandalucia\.es|euskadi\.eus|dataprotection\.ie)$/
+const autoridades: Record<string, string> = { AAIP: 'Agencia de Acceso a la Información Pública' }
 const casos = brechas.flatMap((b) => {
   if (!b.sancion) return []
   const { sancion: s } = b
-  const enlace = s.url && {
-    url: s.url,
-    texto: oficial.test(new URL(s.url).hostname)
-      ? (s.tipo === 'multa' || s.expediente ? 'Resolución' : 'Documento') + (s.expediente ? ' ' + s.expediente : '')
-      : 'Fuente',
-  }
-  return [{ ...b, s, enlace }]
+  const oficial = !!s.url && /(^|\.)argentina\.gob\.ar$/.test(new URL(s.url).hostname)
+  const texto = oficial ? 'Resolución' + (s.expediente ? ' ' + s.expediente : '') : 'Fuente'
+  return [{ ...b, s, enlace: s.url && { url: s.url, texto } }]
 })
 const multas = casos
   .filter(({ s }) => s.tipo === 'multa')
-  .sort((a, b) => (b.s.importe ?? b.s.pagado ?? 0) - (a.s.importe ?? a.s.pagado ?? 0))
-const espanolas = multas.filter(({ s }) => s.autoridad !== 'DPC')
-const total = espanolas.reduce((suma, { s }) => suma + (s.importe ?? 0), 0)
-const rebajadas = espanolas.filter(({ s }) => s.importe && s.pagado)
-const ahorro = rebajadas.reduce((suma, { s }) => suma + s.importe! - s.pagado!, 0)
+  .sort((a, b) => (b.s.importe ?? 0) - (a.s.importe ?? 0))
 const otras = casos.filter(({ s }) => s.tipo !== 'multa')
+const total = multas.reduce((suma, { s }) => suma + (s.importe ?? 0), 0)
+const pesos = (n: number) => '$\u00a0' + numero(n)
 const resultados = {
-  infraccion: 'Infracción declarada',
+  multa: 'Multa',
   apercibimiento: 'Apercibimiento',
-  resolucion: 'Procedimiento resuelto',
+  suspension: 'Suspensión de la base',
+  clausura: 'Clausura de la base',
 } as const
-const euros = (n: number) => numero(n) + ' €'
+const secciones = [
+  {
+    id: 'multas',
+    titulo: 'Multas',
+    texto: 'De mayor a menor, en pesos del momento de la resolución y sin actualizar por inflación.',
+    lista: multas,
+  },
+  {
+    id: 'sin-multa',
+    titulo: 'Sanciones sin multa',
+    texto:
+      'La AAIP también puede apercibir, suspender o clausurar una base de datos. A la Policía Federal no le aplicó una multa porque habría sido una transferencia de fondos dentro del mismo Estado.',
+    lista: otras,
+  },
+].filter(({ lista }) => lista.length)
 ---
 
 <Layout
   title="Multas y sanciones por brechas de datos"
-  description={`Las ${multas.length} multas del registro, de mayor a menor: importe, qué pasó y enlace a la resolución. Y las infracciones de administraciones, que no pagan multa.`}
+  description={`Las ${casos.length} sanciones de la AAIP que recoge el registro: importe en pesos, qué pasó y enlace a cada resolución.`}
 >
   <div class="cifras registros">
     <a class="back" href="/">
       <Icon name="back" />
       Portada
     </a>
-    <h1>Multas por brechas de datos</h1>
+    <h1>Sanciones por brechas de datos</h1>
     <p class="entradilla">
-      Qué importe fijaron las autoridades de protección de datos, qué había pasado y dónde leer cada
-      resolución. Solo están los casos que recoge el registro.
+      Qué resolvió la Agencia de Acceso a la Información Pública (AAIP), qué había pasado y dónde leer
+      cada resolución. Solo están los casos que recoge el registro.
     </p>
     <dl class="claves tres">
       <div>
         <dt>
-          de euros en multas de autoridades españolas
+          casos con sanción
           <small>
-            <b>{espanolas.length}</b> casos, antes de las reducciones
+            de los <b>{brechas.length}</b> del registro
           </small>
         </dt>
-        <dd>{numero(Math.round(total / 1e5) / 10)} M</dd>
+        <dd>{casos.length}</dd>
       </div>
       <div>
         <dt>
-          de euros menos por pagar pronto o reconocer la responsabilidad
+          en multas
           <small>
-            en <b>{rebajadas.length}</b> casos
+            <b>{multas.length}</b> {multas.length === 1 ? 'caso' : 'casos'}, sin actualizar por inflación
           </small>
         </dt>
-        <dd>{numero(Math.round(ahorro / 1e5) / 10)} M</dd>
+        <dd>{pesos(total)}</dd>
       </div>
       <div>
         <dt>
-          casos resueltos sin multa
-          <small>casi todos, de administraciones</small>
+          casos sancionados sin multa
+          <small>con apercibimientos, suspensiones o clausuras</small>
         </dt>
         <dd>{otras.length}</dd>
       </div>
     </dl>
 
-    <section aria-labelledby="multas">
-      <h2 id="multas">De mayor a menor</h2>
-      <p class="aclaracion">
-        La ley rebaja la multa al menos un 20 % por pagarla antes de la resolución y otro 20 % por
-        reconocer la responsabilidad. Muchas admiten recurso, así que el importe puede haber cambiado
-        después.
-      </p>
-      <ol class="filas">
-        {multas.map(({ s, enlace, ...b }) => (
-          <Fila brecha={b}>
-            {s.nota && <p class="matiz">{s.nota}</p>}
-            <p class="pie">
-              <abbr title={autoridades[s.autoridad]}>{s.autoridad}</abbr> · Aviso del {fecha(b.fecha, true)}
-              {enlace && (
-                <>
-                  {' '}
-                  · <Externo href={enlace.url}>{enlace.texto}</Externo>
-                </>
-              )}
-            </p>
-            <Fragment slot="valor">
-              <strong>{euros(s.importe ?? s.pagado!)}</strong>
-              {s.pagado && <span>{s.importe ? 'Pagó ' + euros(s.pagado) : 'Importe pagado'}</span>}
-            </Fragment>
-          </Fila>
-        ))}
-      </ol>
-    </section>
-
-    <section aria-labelledby="sin-multa">
-      <h2 id="sin-multa">Casos resueltos sin multa</h2>
-      <p class="aclaracion">
-        En España no se multa a las administraciones por incumplir la ley de protección de datos: la
-        autoridad declara la infracción y puede ordenar medidas. En los «procedimientos resueltos», el
-        resultado está en el documento y aún no lo hemos resumido en la ficha.
-      </p>
-      <ol class="filas">
-        {otras.map(({ s, enlace, ...b }) => (
-          <Fila brecha={b}>
-            {s.nota && <p class="matiz">{s.nota}</p>}
-            <p class="pie">
-              <abbr title={autoridades[s.autoridad]}>{s.autoridad}</abbr> · Aviso del {fecha(b.fecha, true)}
-              {enlace && (
-                <>
-                  {' '}
-                  · <Externo href={enlace.url}>{enlace.texto}</Externo>
-                </>
-              )}
-            </p>
-            <span slot="valor">{resultados[s.tipo as keyof typeof resultados]}</span>
-          </Fila>
-        ))}
-      </ol>
-    </section>
+    {secciones.map(({ id, titulo, texto, lista }) => (
+      <section aria-labelledby={id}>
+        <h2 {id}>{titulo}</h2>
+        <p class="aclaracion">{texto}</p>
+        <ol class="filas">
+          {lista.map(({ s, enlace, ...b }) => (
+            <Fila brecha={b}>
+              {s.nota && <p class="matiz">{s.nota}</p>}
+              <p class="pie">
+                <abbr title={autoridades[s.autoridad]}>{s.autoridad}</abbr> · Ficha del {fecha(b.fecha, true)}
+                {enlace && (
+                  <>
+                    {' '}
+                    · <Externo href={enlace.url}>{enlace.texto}</Externo>
+                  </>
+                )}
+              </p>
+              <Fragment slot="valor">
+                {s.importe ? <strong>{pesos(s.importe)}</strong> : resultados[s.tipo]}
+              </Fragment>
+            </Fila>
+          ))}
+        </ol>
+      </section>
+    ))}
     <p class="note">
-      «Qué pasó» es el titular de nuestra ficha, no el fundamento jurídico de la sanción: consúltalo en la
-      resolución. Reducciones:{' '}
-      <Externo href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a85">
-        artículo 85 de la Ley 39/2015
-      </Externo>. Administraciones:{' '}
-      <Externo href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a7-9">
-        artículo 77 de la Ley Orgánica 3/2018
-      </Externo>.
+      «Qué pasó» es el titular de nuestra ficha, no el fundamento jurídico de la sanción: consultalo en la
+      resolución. El{' '}
+      <Externo href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm">
+        artículo 31 de la Ley 25.326
+      </Externo>{' '}
+      prevé apercibimientos, suspensiones, multas de $&nbsp;1.000 a $&nbsp;100.000 y la clausura de la base. Se
+      aplican sin perjuicio de los daños que puedas reclamar en la Justicia.
     </p>
   </div>
 </Layout>

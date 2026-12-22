@@ -1,19 +1,17 @@
 ---
-import Bandera from './Bandera.astro'
-import { numero, porcentaje } from '../data/aepd-formato'
+import { numero, porcentaje } from '../data/formato'
 
 interface Props {
   datos: [string, number][]
-  total: number
+  /** Sin total no se muestran los porcentajes, como en una serie de años. */
+  total?: number
   maximo?: number
   clase?: (nombre: string, i: number) => string | false
-  banderas?: boolean
 }
 const {
   datos,
   total,
   clase,
-  banderas,
   maximo = Math.max(...datos.map(([, valor]) => valor)),
 } = Astro.props
 const minimo = Number((maximo * 0.012).toFixed(2))
@@ -23,12 +21,11 @@ const minimo = Number((maximo * 0.012).toFixed(2))
   {datos.map(([nombre, valor], i) => (
     <li class:list={[clase?.(nombre, i)]}>
       <span>
-        {banderas && <Bandera pais={nombre} />}
         {nombre}
       </span>
       <progress aria-hidden="true" max={maximo} value={valor > 0 ? Math.max(valor, minimo) : 0}></progress>
       <b>{numero(valor)}</b>
-      <small>{porcentaje(valor, total)}</small>
+      {total !== undefined && <small>{porcentaje(valor, total)}</small>}
     </li>
   ))}
 </ul>

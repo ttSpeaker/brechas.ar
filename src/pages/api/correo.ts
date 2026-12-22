@@ -1,9 +1,16 @@
 import { env, waitUntil } from 'cloudflare:workers'
+import { entretener, esGuion, permitir } from '../../data/abuso'
+
 export const prerender = false
 
 let cache: { activo: boolean; expira: number } | undefined
 
-export async function GET({ url }: { url: URL }) {
+export async function GET({ request, url }: { request: Request; url: URL }) {
+  // Si falla la cuenta, se responde igual: aquí solo se dice si el correo está activo.
+  if (!(await permitir(request, 'correo').catch(() => true))) {
+    if (esGuion(request)) await entretener()
+    return new Response(null, { status: 429, headers: { 'Cache-Control': 'no-store' } })
+  }
   const ahora = Date.now()
   if (!cache || ahora >= cache.expira) {
     const edge = (caches as unknown as { default: Cache }).default

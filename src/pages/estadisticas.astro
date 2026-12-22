@@ -4,54 +4,24 @@ import '../styles/cifras.css'
 import '../styles/estadisticas.css'
 import Barras from '../components/Barras.astro'
 import Claves from '../components/Claves.astro'
-import Columnas from '../components/Columnas.astro'
 import Externo from '../components/Externo.astro'
 import Icon from '../components/Icon.astro'
-import Mapa from '../components/Mapa.astro'
-import {
-  ciber,
-  condiciones,
-  descargas,
-  formulario,
-  informes,
-  millones,
-  nombreMes,
-  notificaciones,
-  numero,
-  ordenar,
-  personas,
-  ultimo,
-} from '../data/aepd'
+import { anuales, descargas, informe, licencia } from '../data/certar'
 
-const mes = nombreMes(ultimo.mes)
-const year = ultimo.mes.slice(0, 4)
-const paises = ordenar(ultimo.paises)
-const mitad = Math.ceil(paises.length / 2)
-const personasMes = new Map(personas.mensual.map(({ periodo, valor }) => [periodo, valor]))
-const enMillones = (valor: number) => millones(valor) + ' M'
-const afectados = Object.entries(ultimo.afectados).filter(
-  ([nombre, valor]) => nombre !== 'Otro' || valor,
-)
-const blog =
-  'https://www.aepd.es/prensa-y-comunicacion/blog/incremento-de-las-notificaciones-de-brechas-de-datos-y-medidas-para'
-// El sector público de tres comunidades notifica a su propia autoridad.
-const ambito =
-  'https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-datos-personales-notificacion'
-const catalana = 'https://www.apdcat.cat/ca/actualitat/noticies/2026/NVS26'
-const vasca =
-  'https://www.euskadi.eus/contenidos/informacion/publicaciones_avpd/es_def/adjuntos/memoria_avpd-2025_web-es.pdf#page=65'
-const andaluza =
-  'https://www.democrata.es/andalucia/el-consejo-de-transparencia-eleva-un-54-los-asuntos-tramitados-en-2025-y-marca-record-historico/'
-const description = `Gráficas y datos descargables de las brechas notificadas a la AEPD: evolución mensual, causas, gravedad y territorios. Último informe, ${mes}.`
+export const prerender = true
+
+const primero = anuales[0].anio
+const fuentes = [...new Set(anuales.map(({ url }) => url))]
+const evolucion = anuales.map(({ anio, total }): [string, number] => [String(anio), total])
 ---
 
 <Layout
-  title="Estadísticas de brechas de datos en España"
-  description={description}
+  title="Estadísticas de incidentes en Argentina"
+  description={`Incidentes de seguridad informática registrados por el CERT.ar de ${primero} a ${informe.anio}: evolución, tipos, sectores y severidad, con datos descargables.`}
   dataset={{
-    periodo: notificaciones.mensual[0].periodo + '/' + ultimo.mes,
-    fuentes: informes.map(({ url }) => url),
-    licencia: condiciones,
+    periodo: primero + '/' + informe.anio,
+    fuentes,
+    licencia,
     archivos: [
       ['text/csv', descargas.csv],
       ['application/json', descargas.json],
@@ -59,10 +29,10 @@ const description = `Gráficas y datos descargables de las brechas notificadas a
   }}
 >
   <div class="cifras estadisticas">
-    <h1>Las brechas en España, en cifras</h1>
+    <h1>Los incidentes en Argentina, en cifras</h1>
     <p class="entradilla">
-      La Agencia Española de Protección de Datos (AEPD) publica cada mes un PDF con las brechas que le
-      notifican empresas y administraciones. Aquí puedes explorar y descargar esos datos.
+      El CERT.ar, el equipo nacional de respuesta ante emergencias informáticas, publica un informe por
+      año con los incidentes que registró. Acá podés ver y descargar esos datos.
     </p>
     <div class="descargas">
       <a href={descargas.csv} download>
@@ -71,169 +41,40 @@ const description = `Gráficas y datos descargables de las brechas notificadas a
       <a href={descargas.json} download>
         <Icon name="down" size={16} /> JSON
       </a>
-      <Externo href={ultimo.url}>Informe de {mes} (PDF)</Externo>
+      <Externo href={informe.url}>Informe de {informe.anio} (PDF)</Externo>
     </div>
     <Claves />
 
     <section aria-labelledby="evolucion">
-      <h2 id="evolucion">Evolución mensual</h2>
+      <h2 id="evolucion">Evolución</h2>
       <figure class="grafica">
-        <h3>Notificaciones recibidas</h3>
-        <p class="aclaracion">
-          Bajo cada año, su total. {year} llega hasta {nombreMes(ultimo.mes, 'mes')}.
-        </p>
-        <Columnas
-          serie={notificaciones}
-          etiqueta="Notificaciones recibidas al mes"
-          unidad="notificaciones"
-          formato={numero}
-        />
+        <h3>Incidentes registrados por año</h3>
+        <Barras datos={evolucion} />
       </figure>
-      <figure class="grafica">
-        <h3>Personas informadas de una brecha</h3>
-        <p class="aclaracion">
-          Millones de personas avisadas o que iban a serlo, según la cifra aproximada de cada informe.
-        </p>
-        <Columnas
-          serie={personas}
-          etiqueta="Personas informadas de una brecha al mes"
-          unidad="de personas"
-          formato={enMillones}
-        />
-      </figure>
-      <details>
-        <summary>Ver los datos mensuales en una tabla</summary>
-        <div class="tabla" tabindex="0" role="region" aria-label="Datos mensuales">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Mes</th>
-                <th scope="col">Notificaciones</th>
-                <th scope="col">Personas informadas</th>
-                <th scope="col">Fuente</th>
-              </tr>
-            </thead>
-            <tbody>
-              {notificaciones.mensual.toReversed().map(({ periodo, valor, informe }) => (
-                <tr>
-                  <th scope="row">{nombreMes(periodo)}</th>
-                  <td>{numero(valor)}</td>
-                  <td>{numero(personasMes.get(periodo)!)}</td>
-                  <td>
-                    <Externo href={informe.url}>
-                      {nombreMes(informe.mes, 'corto')}
-                      <span class="sr">, informe en PDF</span>
-                    </Externo>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
     </section>
 
     <section aria-labelledby="detalle">
-      <h2 id="detalle">Las brechas de {mes}</h2>
-      <p class="entradilla">
-        Detalle de las {numero(formulario)} notificaciones enviadas con el formulario de la sede
-        electrónica. Los porcentajes se calculan sobre esa cifra.
-      </p>
-      <figure class="grafica">
-        <h3>Cómo se producen</h3>
-        <p class="aclaracion">Una misma notificación puede indicar varias vías.</p>
-        <p class="leyenda">
-          <span>
-            <i></i> Ciberincidente
-          </span>
-          <span>
-            <i class="neutro"></i> Otras causas
-          </span>
-        </p>
-        <Barras
-          datos={ordenar(ultimo.medios).map(([nombre, valor]) => [nombre.replace(ciber, ''), valor])}
-          total={formulario}
-          clase={(nombre) => !(ciber + nombre in ultimo.medios) && 'neutro'}
-        />
-      </figure>
+      <h2 id="detalle">El detalle de {informe.anio}</h2>
       <div class="pareja">
         <figure class="grafica">
-          <h3>Origen</h3>
-          <Barras datos={ordenar(ultimo.origen)} total={formulario} />
+          <h3>Qué pasó</h3>
+          <p class="aclaracion">Tipo de incidente. El informe detalla los seis más frecuentes.</p>
+          <Barras datos={informe.tipos} total={informe.total} />
         </figure>
         <figure class="grafica">
-          <h3>Intención</h3>
-          <Barras datos={Object.entries(ultimo.intencion)} total={formulario} />
-        </figure>
-        <figure class="grafica">
-          <h3>Gravedad para las personas</h3>
-          <p class="aclaracion">Según la organización que notifica.</p>
-          <Barras
-            datos={Object.entries(ultimo.severidad)}
-            total={formulario}
-            clase={(_, i) => (i < 3 ? 'nivel' + i : i === 3 ? 'neutro' : 'desconocido')}
-          />
-        </figure>
-        <figure class="grafica">
-          <h3>Personas afectadas por notificación</h3>
-          <p class="aclaracion">Número de notificaciones en cada tramo.</p>
-          <Barras datos={afectados} total={formulario} />
-        </figure>
-        <figure class="grafica">
-          <h3>A quién afectan</h3>
-          <p class="aclaracion">Puede haber varios perfiles por notificación.</p>
-          <Barras datos={ordenar(ultimo.perfiles)} total={formulario} />
-        </figure>
-        <figure class="grafica">
-          <h3>Datos especialmente protegidos</h3>
-          <p class="aclaracion">
-            {numero(ultimo.categorias['Categorías especiales'])} notificaciones incluyen alguna de estas
-            categorías.
-          </p>
-          <Barras datos={ordenar(ultimo.especiales)} total={formulario} />
-        </figure>
-        <figure class="grafica">
-          <h3>Qué se ve comprometido</h3>
-          <p class="aclaracion">Puede haber varias respuestas por notificación.</p>
-          <Barras datos={ordenar(ultimo.tipologia)} total={formulario} />
-        </figure>
-        <figure class="grafica">
-          <h3>Quién notifica</h3>
-          <p class="aclaracion">Tipo de organización.</p>
-          <Barras datos={ordenar(ultimo.organizacion)} total={formulario} />
+          <h3>A qué sectores afectó</h3>
+          <p class="aclaracion">Sector de la organización afectada.</p>
+          <Barras datos={informe.sectores} total={informe.total} />
         </figure>
       </div>
       <figure class="grafica">
-        <h3>Dónde se notifican</h3>
-        <p class="aclaracion">
-          Notificaciones por comunidad o ciudad autónoma, sin ajustar por población. Cuanto más
-          intenso es el color, mayor es el número de notificaciones.
-        </p>
-        <div class="pareja territorio">
-          <Mapa datos={ultimo.comunidades} total={formulario} />
-          <Barras datos={ordenar(ultimo.comunidades)} total={formulario} />
-        </div>
-      </figure>
-      <figure class="grafica">
-        <h3>Personas afectadas en otros países de la UE</h3>
-        <p class="aclaracion">
-          {numero(ultimo.transfronterizas)} notificaciones afectan a personas de otros Estados miembros.
-          Los porcentajes se calculan sobre esa cifra.
-        </p>
-        <div class="paises">
-          <Barras
-            datos={paises.slice(0, mitad)}
-            total={ultimo.transfronterizas}
-            maximo={paises[0][1]}
-            banderas
-          />
-          <Barras
-            datos={paises.slice(mitad)}
-            total={ultimo.transfronterizas}
-            maximo={paises[0][1]}
-            banderas
-          />
-        </div>
+        <h3>Severidad</h3>
+        <p class="aclaracion">Según el tipo de incidente y la criticidad de lo afectado.</p>
+        <Barras
+          datos={informe.severidad}
+          total={informe.total}
+          clase={(_, i) => (i < 3 ? 'nivel' + i : 'neutro')}
+        />
       </figure>
     </section>
 
@@ -241,25 +82,16 @@ const description = `Gráficas y datos descargables de las brechas notificadas a
       <h2 id="lectura">Cómo leer estos datos</h2>
       <ul class="lectura">
         <li>
-          <strong>Más notificaciones no significa más brechas en la misma proporción.</strong> Cuando
-          falla un proveedor, cada organización afectada puede enviar la suya.{' '}
-          <Externo href={blog}>Lo explica la AEPD</Externo>.
+          <strong>Un incidente no es lo mismo que una brecha de datos.</strong> La mayoría son phishing o
+          cuentas comprometidas, y el informe no dice en cuántos se expusieron datos personales.
         </li>
         <li>
-          <strong>Falta parte del sector público de Andalucía, Cataluña y el País Vasco.</strong>{' '}
-          Allí, la administración autonómica y los ayuntamientos{' '}
-          <Externo href={ambito}>notifican a su propia autoridad</Externo> y no a la AEPD. En 2025, la
-          catalana recibió <Externo href={catalana}>232 notificaciones</Externo> y la andaluza,{' '}
-          <Externo href={andaluza}>55</Externo>. La vasca cuenta{' '}
-          <Externo href={vasca}>37 brechas</Externo>, y cada una puede sumar varias notificaciones.
+          <strong>No son todos los del país.</strong> El CERT.ar se ocupa del Sector Público Nacional y de
+          organizaciones críticas. Cuenta lo que le reportan y lo que detecta con sus propias fuentes.
         </li>
         <li>
-          Una misma persona puede aparecer en varias brechas. La cifra de personas informadas suma
-          avisos, no personas distintas.
-        </li>
-        <li>
-          La AEPD revisa algunas cifras en informes posteriores. Usamos siempre la más reciente, y el
-          total anual que publica puede no coincidir con la suma de los meses.
+          <strong>Las brechas de datos no tienen una estadística equivalente.</strong> La Ley 25.326 no
+          fija la obligación de notificarlas y no encontramos cifras periódicas de la AAIP.
         </li>
         <li>
           Estas estadísticas son independientes de <a href="/">nuestro registro</a>, que solo recoge
@@ -271,18 +103,16 @@ const description = `Gráficas y datos descargables de las brechas notificadas a
     <section aria-labelledby="informes">
       <h2 id="informes">Informes originales</h2>
       <p class="entradilla">
-        La descarga incluye la serie mensual completa y el detalle de estos {informes.length} informes de
-        la AEPD. Si la reutilizas, cita a la AEPD como origen de los datos y la fecha del informe, según las{' '}
-        <Externo href={condiciones}>condiciones del sector público estatal</Externo>.
+        Si reutilizás los datos, citá al CERT.ar. Los contenidos de argentina.gob.ar tienen licencia{' '}
+        <Externo href={licencia}>Creative Commons Atribución 4.0</Externo>.
       </p>
       <ul class="informes">
-        {informes.map((informe) => (
+        {fuentes.map((url) => (
           <li>
-            <Externo href={informe.url}>{nombreMes(informe.mes)}</Externo>
+            <Externo href={url}>Informe de {anuales.findLast((a) => a.url === url)!.anio}</Externo>
           </li>
         ))}
       </ul>
     </section>
   </div>
-  <script src="../graficas.ts"></script>
 </Layout>

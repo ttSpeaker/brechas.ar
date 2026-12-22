@@ -1,10 +1,11 @@
 ---
 import '../styles/medios.css'
 import { medios } from '../data/medios'
+import { sitio } from '../data/sitio'
 ---
 
 <section class="medios" aria-labelledby="medios">
-  <h2 id="medios">brechas.es en los medios</h2>
+  <h2 id="medios">{sitio.nombre} en los medios</h2>
   <ul>
     {medios.map(({ id, nombre, titular, url, ancho, alto }) => (
       <li>

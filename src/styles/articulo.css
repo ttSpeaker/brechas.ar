@@ -132,11 +132,6 @@ form {
   white-space: nowrap;
   color: var(--ink);
 }
-.etiqueta.ibex,
-.meta a.etiqueta.ibex {
-  background: var(--ink);
-  color: white;
-}
 .etiqueta.pendiente,
 .meta a.etiqueta.pendiente {
   border-style: dashed;
@@ -146,23 +141,14 @@ form {
   background: #ecebe8;
   border-color: #ecebe8;
 }
-.etiqueta.participada,
-.meta a.etiqueta.participada {
-  border-color: #c9c6c0;
-}
 .meta a.etiqueta {
   font-size: 12px;
   padding: 3px 8px;
 }
 .meta a.etiqueta:hover,
-.meta a.etiqueta.publica:hover,
-.meta a.etiqueta.participada:hover {
+.meta a.etiqueta.publica:hover {
   border-color: var(--red);
   color: var(--red);
-}
-.meta a.etiqueta.ibex:hover {
-  background: var(--red);
-  color: white;
 }
 .leyenda {
   list-style: none;
@@ -239,5 +225,31 @@ form {
   .letterhead {
     padding-bottom: 28px;
     margin-bottom: 30px;
+  }
+}
+/* Ficha del titular en el aviso legal. */
+.titular {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+.titular img {
+  flex: none;
+  border-radius: 50%;
+}
+.titular ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.titular li {
+  margin-bottom: 4px;
+}
+@media (max-width: 560px) {
+  .titular {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }

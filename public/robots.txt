@@ -5,4 +5,4 @@ Disallow: /mcp
 Disallow: /*?q=
 Disallow: /*?orden=
 
-Sitemap: https://brechas.es/sitemap.xml
+Sitemap: https://brechas-argentina.example/sitemap.xml

@@ -80,8 +80,7 @@ export const esCanonica = (url: URL, vista: Vista, filtros: Filtros) => {
 /** Recibe la lista de la más reciente a la más antigua: con el mismo riesgo se conserva ese orden. */
 export function ordenar<T extends { fecha: string; riesgo: Riesgo }>(brechas: T[], orden?: Orden): T[] {
   if (!orden) return brechas
-  if (orden === 'antiguas')
-    return [...brechas].sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0))
+  if (orden === 'antiguas') return [...brechas].reverse()
   const sentido = orden === 'mayor-riesgo' ? 1 : -1
   return [...brechas].sort((a, b) => sentido * (riesgos.indexOf(a.riesgo) - riesgos.indexOf(b.riesgo)))
 }

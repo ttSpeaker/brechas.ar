@@ -29,7 +29,7 @@ export function sinResultados(
       ? `<p class="sugerencia"><a href="${esc(ruta(vista, { q }))}">Quitar los filtros</a> y ver ${sinFiltros === 1 ? '1 brecha' : sinFiltros + ' brechas'}</p>`
       : '') +
     '<p>Eso no significa que no la haya habido: solo recogemos los casos que hemos podido documentar. ' +
-    'Si has recibido un aviso o conoces una fuente, <a href="/avisar/">cuéntanoslo</a>.</p>' +
+    'Si recibiste un aviso o conocés una fuente, <a href="/avisar/">contanos</a>.</p>' +
     `<p><a href="${ruta(vista)}">Ver todo el registro</a></p></div>`
   )
 }

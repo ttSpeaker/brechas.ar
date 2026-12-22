@@ -8,26 +8,9 @@ interface Props {
   sprite?: boolean
 }
 const { empresas, sprite } = Astro.props
-// Un solo barrido con salida anticipada en cuanto aparecen los cinco distintivos.
-let pendiente = false
-let ibex = false
-let publica = false
-let factura = false
-let participada = false
-for (const e of empresas) {
-  if (!pendiente && e.revisar) pendiente = true
-  if (!ibex && e.ibex35) ibex = true
-  if (!publica && e.publica) publica = true
-  if (!factura && e.gran_empresa) factura = true
-  if (!participada && e.participacion_publica) participada = true
-  if (pendiente && ibex && publica && factura && participada) break
-}
 const iconos: { clase: IconName; texto: string }[] = []
-if (pendiente) iconos.push({ clase: 'pendiente', texto: 'Alcance por confirmar' })
-if (ibex) iconos.push({ clase: 'ibex', texto: 'IBEX 35' })
-if (publica) iconos.push({ clase: 'publica', texto: 'Sector público' })
-if (factura) iconos.push({ clase: 'factura', texto: 'Factura +1.000 M€' })
-if (participada) iconos.push({ clase: 'participada', texto: 'Participación pública' })
+if (empresas.some((e) => e.revisar)) iconos.push({ clase: 'pendiente', texto: 'Alcance por confirmar' })
+if (empresas.some((e) => e.publica)) iconos.push({ clase: 'publica', texto: 'Sector público' })
 ---
 
 {iconos.length > 0 && (

@@ -1,7 +1,7 @@
 ---
 import Externo from './Externo.astro'
 import Icon from './Icon.astro'
-import { asuntoSupresion, correo, modeloAepd, modeloSupresion, solicitud, supresion } from '../data/pregunta'
+import { asuntoSupresion, correo, denunciaAaip, derechosAaip, solicitud, supresion } from '../data/pregunta'
 
 interface Props {
   nombre?: string
@@ -16,11 +16,11 @@ const textoSupresion = supresion(nombre, aviso)
 ---
 
 <section class="pregunta" id="preguntar" aria-labelledby="preguntar-titulo">
-  <h2 id="preguntar-titulo">Pregunta {nombre ? `a ${nombre}` : 'a la empresa'} qué tiene de ti</h2>
+  <h2 id="preguntar-titulo">Preguntale {nombre ? `a ${nombre}` : 'a la empresa'} qué tiene de vos</h2>
   <p>
-    Tienes derecho a saber qué datos tuyos guarda, para qué los usa y si una brecha te ha afectado. Si te
-    ha afectado, también qué consecuencias puede tener y qué ha hecho para reducirlas. La respuesta es
-    gratis y, por norma general, debe llegar en un mes.
+    Tenés derecho a saber qué datos tuyos guarda, de dónde los sacó, para qué los usa y a quién se los
+    cedió. Podés pedirlo gratis cada seis meses y tiene 10 días corridos para responderte. La ley no la
+    obliga a contarte los detalles de una brecha, pero podés preguntárselo en el mismo correo.
   </p>
   <div class="botones">
     {privacidad && (
@@ -34,9 +34,7 @@ const textoSupresion = supresion(nombre, aviso)
   </div>
   {!privacidad && (
     <p class="nota">
-      {nombre ? 'No tenemos el correo de su responsable de protección de datos.' : ''} Busca el correo en
-      la política de privacidad de su web. Suele empezar por «dpd», «dpo», «privacidad» o «protección de
-      datos».
+      {nombre ? 'No tenemos su correo de protección de datos.' : ''} Buscalo en la política de privacidad de su página.
     </p>
   )}
   <details>
@@ -44,16 +42,17 @@ const textoSupresion = supresion(nombre, aviso)
     <pre id="solicitud">{texto}</pre>
   </details>
   <p class="nota">
-    Es un resumen del <Externo href={modeloAepd}>modelo de la AEPD</Externo>. Escribe desde el correo con
-    el que te conoce la empresa y pon tu nombre antes de enviarlo. No mandes una copia de tu DNI si no te
-    la pide con un motivo. Si no contesta en un mes, puedes{' '}
-    <Externo href="https://sedeaepd.gob.es/">reclamar ante la AEPD</Externo>.
+    Escribí desde el correo que conoce la empresa y poné tu nombre antes de enviarlo. Guardá una
+    constancia del envío: la AAIP recomienda presentar el pedido por un medio que deje prueba de la
+    recepción. Si no contesta, podés{' '}
+    <Externo href={denunciaAaip}>denunciarla ante la AAIP</Externo> sin costo. Más sobre{' '}
+    <Externo href={derechosAaip}>tus derechos</Externo>.
   </p>
 
-  <h3>Si ya no eres cliente, pide que borren tus datos</h3>
+  <h3>Si ya no sos cliente, pedí que borren tus datos</h3>
   <p>
-    Si ya no los necesita, tiene que borrarlos. Si la ley le obliga a guardar alguno, como las facturas,
-    debe decirte cuál y bloquearlo para que nadie lo use mientras tanto.
+    Tiene 5 días hábiles para responder a tu pedido. No corresponde borrar los datos que una ley la obliga a
+    conservar, así que pedile que te diga cuáles son y por qué.
   </p>
   <div class="botones">
     {privacidad && (
@@ -68,7 +67,6 @@ const textoSupresion = supresion(nombre, aviso)
     <pre id="supresion">{textoSupresion}</pre>
   </details>
   <p class="nota">
-    Es un resumen del <Externo href={modeloSupresion}>modelo de la AEPD</Externo>. Si sigues siendo cliente,
-    primero tendrás que darte de baja.
+    Si todavía sos cliente, primero vas a tener que darte de baja.
   </p>
 </section>

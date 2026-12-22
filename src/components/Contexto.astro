@@ -2,75 +2,36 @@
 import '../styles/cifras.css'
 import Barras from './Barras.astro'
 import Claves from './Claves.astro'
-import Columnas from './Columnas.astro'
 import Externo from './Externo.astro'
 import Icon from './Icon.astro'
-import { portadaAepd } from 'virtual:aepd-portada'
-import { decimal, descargas, numero } from '../data/aepd-formato'
-
-const { mes, mesSolo, year, previo, veces, url, formulario, medios, severidad, notificaciones } = portadaAepd
+import { descargas, informe } from '../data/certar'
 ---
 
 <section class="cifras contexto" aria-labelledby="contexto">
   <h2 id="contexto">El contexto, en cifras</h2>
   <p class="entradilla">
-    {veces > 1 ? (
-      <>
-        De enero a {mesSolo} de {year}, la Agencia Española de Protección de Datos (AEPD) recibió{' '}
-        <strong>
-          {decimal(veces)} veces las notificaciones de todo {previo}
-        </strong>
-        .
-      </>
-    ) : (
-      <>
-        Brechas notificadas a la <strong>Agencia Española de Protección de Datos (AEPD)</strong>.
-      </>
-    )}
+    Incidentes de seguridad informática que registró en {informe.anio} el <strong>CERT.ar</strong>, el
+    equipo nacional de respuesta. No todos son brechas de datos personales.
   </p>
   <Claves />
-  <figure class="grafica">
-    <h3>Notificaciones de brechas al mes</h3>
-    <p class="aclaracion">
-      Bajo cada año, su total. {year} llega hasta {mesSolo}.
-    </p>
-    <Columnas
-      serie={notificaciones}
-      etiqueta="Notificaciones de brechas al mes"
-      unidad="notificaciones"
-      formato={numero}
-    />
-    <p class="aclaracion">
-      Cuando falla un proveedor, cada organización afectada puede enviar su propia notificación.{' '}
-      <a href="/estadisticas/#lectura">Cómo leer estos datos</a>
-    </p>
-  </figure>
   <div class="pareja">
     <figure class="grafica">
-      <h3>Cómo se producen</h3>
-      <p class="aclaracion">Las cinco vías más citadas en {mes}.</p>
-      <Barras datos={medios} total={formulario} />
+      <h3>Qué pasó</h3>
+      <p class="aclaracion">Los tipos de incidente más frecuentes de {informe.anio}.</p>
+      <Barras datos={informe.tipos.slice(0, 5)} total={informe.total} />
     </figure>
     <figure class="grafica">
-      <h3>Gravedad para las personas</h3>
-      <p class="aclaracion">Según la organización que notifica.</p>
-      <Barras
-        datos={severidad}
-        total={formulario}
-        clase={(_, i) => (i < 3 ? 'nivel' + i : i === 3 ? 'neutro' : 'desconocido')}
-      />
+      <h3>A qué sectores afectó</h3>
+      <p class="aclaracion">Los cinco con más incidentes.</p>
+      <Barras datos={informe.sectores.slice(0, 5)} total={informe.total} />
     </figure>
   </div>
   <a class="mas" href="/estadisticas/">
     Ver todas las estadísticas <Icon name="arrow" size={17} />
   </a>
   <p class="fuente">
-    <Externo href={url}>Fuente: informe de la AEPD de {mes} (PDF)</Externo>
-    <a href={descargas.csv} download>
-      Descargar CSV
-    </a>
-    <a href={descargas.json} download>
-      Descargar JSON
-    </a>
+    <Externo href={informe.url}>Fuente: informe del CERT.ar de {informe.anio} (PDF)</Externo>
+    <a href={descargas.csv} download>Descargar CSV</a>
+    <a href={descargas.json} download>Descargar JSON</a>
   </p>
 </section>

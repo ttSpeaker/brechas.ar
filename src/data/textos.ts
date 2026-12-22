@@ -1,8 +1,9 @@
 import { fecha, riesgos, type Brecha, type Resumen } from './registro.ts'
+import { sitio } from './sitio.ts'
 
 /** Google puede recortar los títulos y las descripciones más largos. */
 export const limites = { titulo: 65, descripcion: 165 }
-const marca = ' · brechas.es'
+export const marca = ' · ' + sitio.nombre
 
 /** La primera opción que cabe. Van de la más completa a la más corta. */
 const elegir = (maximo: number, ...opciones: string[]) =>
@@ -11,7 +12,7 @@ const elegir = (maximo: number, ...opciones: string[]) =>
 /** Añade el nombre de la web solo si cabe: Google ya lo muestra encima del título. */
 export const conMarca = (titulo: string) => elegir(limites.titulo, titulo + marca, titulo)
 
-const mesAnio = /* @__PURE__ */ new Intl.DateTimeFormat('es-ES', {
+const mesAnio = /* @__PURE__ */ new Intl.DateTimeFormat('es-AR', {
   timeZone: 'UTC',
   month: 'long',
   year: 'numeric',
@@ -52,7 +53,7 @@ export function descripcionBrecha({ hechos, titulo }: Pick<Brecha, 'hechos' | 't
   return (
     frases(`${titulo}. ${hechos}`, titulo.length + 2) ??
     frases(hechos, 80) ??
-    `${titulo}. Consulta los datos afectados, la respuesta de la entidad y qué puedes hacer.`
+    `${titulo}. Consultá los datos afectados, la respuesta de la entidad y qué podés hacer.`
   )
 }
 
@@ -95,10 +96,10 @@ export function descripcionEmpresa(
 ) {
   return elegir(
     limites.descripcion,
-    historial + ' Consulta los datos afectados, las medidas y las fuentes.',
-    historial + ' Consulta los datos afectados y las fuentes.',
-    historial + ' Consulta las fuentes.',
+    historial + ' Consultá los datos afectados, las medidas y las fuentes.',
+    historial + ' Consultá los datos afectados y las fuentes.',
+    historial + ' Consultá las fuentes.',
     historial,
-    `${nombre} registra ${casos.length} brechas documentadas, la última del ${fecha(casos[0].fecha)}. Consulta los datos afectados y las fuentes.`,
+    `${nombre} registra ${casos.length} brechas documentadas, la última del ${fecha(casos[0].fecha)}. Consultá los datos afectados y las fuentes.`,
   )
 }
